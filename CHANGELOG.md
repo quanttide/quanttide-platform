@@ -1,6 +1,7 @@
 # CHANGELOG
 
 ## [Unreleased]
+- 注册 `apps/qtcloud-consult`（qtcloud-consult）：咨询云，解决方案清单 lite
 
 ### Added
 

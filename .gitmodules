@@ -138,3 +138,6 @@
 [submodule "apps/qtcloud-market"]
 	path = apps/qtcloud-market
 	url = https://github.com/quanttide/qtcloud-market.git
+[submodule "apps/qtcloud-consult"]
+	path = apps/qtcloud-consult
+	url = https://github.com/quanttide/qtcloud-consult.git
