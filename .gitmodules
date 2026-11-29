@@ -141,3 +141,6 @@
 [submodule "apps/qtcloud-consult"]
 	path = apps/qtcloud-consult
 	url = https://github.com/quanttide/qtcloud-consult.git
+[submodule "apps/qtcloud-game"]
+	path = apps/qtcloud-game
+	url = https://github.com/quanttide/qtcloud-game.git

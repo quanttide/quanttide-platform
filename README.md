@@ -36,6 +36,7 @@ quanttide-platform/
 | qtcloud-devops | DevOps 基础设施 | cli/v0.11.0 |
 | qtcloud-econ | 经济云 | studio/v0.1.0-beta.5 |
 | qtcloud-finance | 财务云 | provider/v0.1.0 |
+| qtcloud-game | 游戏云 | — |
 | qtcloud-growth | 增长云 | — |
 | qtcloud-health | 心理健康 | studio/v0.1.0-alpha.1 |
 | qtcloud-human | 人力资源云 | provider/v0.1.0 |
