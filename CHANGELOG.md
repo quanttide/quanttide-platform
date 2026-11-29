@@ -1,6 +1,7 @@
 # CHANGELOG
 
 ## [Unreleased]
+- bump `apps/qtcloud-game`（qtcloud-game）：`src/lite` 只读展示站初始化
 - 注册 `apps/qtcloud-game`（qtcloud-game）：游戏云，游戏研发与运营的管理平台
 - 注册 `apps/qtcloud-consult`（qtcloud-consult）：咨询云，解决方案清单 lite
 
