@@ -1,6 +1,7 @@
 # CHANGELOG
 
 ## [Unreleased]
+- bump `apps/qtcloud-market`（qtcloud-market）：`src/lite` 案例摊晒站上线（lite/v0.1.0，lite.market.cloud.quanttide.com）
 - bump `apps/qtcloud-market`（qtcloud-market）：许可证改为 Apache 2.0（原 CC BY 4.0）
 - bump `apps/qtcloud-game`（qtcloud-game）：`src/lite` 只读展示站初始化
 - 注册 `apps/qtcloud-game`（qtcloud-game）：游戏云，游戏研发与运营的管理平台
