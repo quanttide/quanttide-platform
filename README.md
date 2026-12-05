@@ -34,6 +34,7 @@ quanttide-platform/
 | qtcloud-data | 数据云 | cli/v0.3.0 |
 | qtcloud-delib | 议事云 | provider/v0.1.3 |
 | qtcloud-devops | DevOps 基础设施 | cli/v0.11.0 |
+| qtcloud-drama | 影视云 | — |
 | qtcloud-econ | 经济云 | studio/v0.1.0-beta.5 |
 | qtcloud-finance | 财务云 | provider/v0.1.0 |
 | qtcloud-game | 游戏云 | — |
