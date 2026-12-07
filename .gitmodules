@@ -117,12 +117,6 @@
 [submodule "apps/qtfounder"]
 	path = apps/qtfounder
 	url = https://github.com/quanttide/qtfounder.git
-[submodule "apps/qtfiction"]
-	path = apps/qtfiction
-	url = https://github.com/quanttide/qtfiction.git
-[submodule "apps/qtbusiness"]
-	path = apps/qtbusiness
-	url = https://github.com/quanttide/qtbusiness.git
 [submodule "apps/qtacademics"]
 	path = apps/qtacademics
 	url = https://github.com/quanttide/qtacademics.git
