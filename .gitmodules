@@ -141,15 +141,6 @@
 [submodule "apps/qtcloud-drama"]
 	path = apps/qtcloud-drama
 	url = https://github.com/quanttide/qtcloud-drama.git
-[submodule "apps/qtcloud-collab-provider"]
-	path = apps/qtcloud-collab-provider
-	url = https://github.com/quanttide/qtcloud-collab-provider
-[submodule "apps/qtcloud-collab-studio"]
-	path = apps/qtcloud-collab-studio
-	url = https://github.com/quanttide/qtcloud-collab-studio
-[submodule "apps/qtcloud-comm-provider"]
-	path = apps/qtcloud-comm-provider
-	url = https://github.com/quanttide/qtcloud-comm-provider
 [submodule "apps/qtcloud-create"]
 	path = apps/qtcloud-create
 	url = https://github.com/quanttide/qtcloud-create

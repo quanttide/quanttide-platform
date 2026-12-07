@@ -2,9 +2,7 @@
 
 ## [Unreleased]
 - 移除 404 子模块 `apps/qtbusiness`、`apps/qtfiction`（远端仓库已不存在）
-- 注册 `apps/qtcloud-collab-provider`（qtcloud-collab-provider）：协作云 provider 服务
-- 注册 `apps/qtcloud-collab-studio`（qtcloud-collab-studio）：协作云 studio 客户端
-- 注册 `apps/qtcloud-comm-provider`（qtcloud-comm-provider）：商贸云 provider 服务
+- 移除子模块 `apps/qtcloud-collab-provider`、`apps/qtcloud-collab-studio`、`apps/qtcloud-comm-provider`（三仓移交 quanttide-archive 组织归档）
 - 注册 `apps/qtcloud-create`（qtcloud-create）：创意工作台
 - 注册 `apps/qtcloud-crowd`（qtcloud-crowd）：众包云
 - 注册 `apps/qtcloud-execute`（qtcloud-execute）：执行云

@@ -27,9 +27,6 @@ quanttide-platform/
 | qtcloud-auth | 身份云 | provider/v0.1.0-alpha.18 |
 | qtcloud-business | 报价与合同管理 | studio/v0.1.0-alpha.2 |
 | qtcloud-code | 编程云 | cli/v0.2.1 |
-| qtcloud-collab-provider | 协作云 provider 服务 | — |
-| qtcloud-collab-studio | 协作云 studio 客户端 | — |
-| qtcloud-comm-provider | 商贸云 provider 服务 | — |
 | qtcloud-connect | 智能体协作 | cli/v0.0.1 |
 | qtcloud-consult | 咨询云 | — |
 | qtcloud-course | 课程云 | provider/v0.1.3 |
