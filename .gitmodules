@@ -141,3 +141,87 @@
 [submodule "apps/qtcloud-drama"]
 	path = apps/qtcloud-drama
 	url = https://github.com/quanttide/qtcloud-drama.git
+[submodule "apps/qtcloud-collab-provider"]
+	path = apps/qtcloud-collab-provider
+	url = https://github.com/quanttide/qtcloud-collab-provider
+[submodule "apps/qtcloud-collab-studio"]
+	path = apps/qtcloud-collab-studio
+	url = https://github.com/quanttide/qtcloud-collab-studio
+[submodule "apps/qtcloud-comm-provider"]
+	path = apps/qtcloud-comm-provider
+	url = https://github.com/quanttide/qtcloud-comm-provider
+[submodule "apps/qtcloud-create"]
+	path = apps/qtcloud-create
+	url = https://github.com/quanttide/qtcloud-create
+[submodule "apps/qtcloud-crowd"]
+	path = apps/qtcloud-crowd
+	url = https://github.com/quanttide/qtcloud-crowd
+[submodule "apps/qtcloud-execute"]
+	path = apps/qtcloud-execute
+	url = https://github.com/quanttide/qtcloud-execute
+[submodule "apps/qtcloud-feishu"]
+	path = apps/qtcloud-feishu
+	url = https://github.com/quanttide/qtcloud-feishu
+[submodule "apps/qtcloud-learn"]
+	path = apps/qtcloud-learn
+	url = https://github.com/quanttide/qtcloud-learn
+[submodule "apps/qtcloud-meta"]
+	path = apps/qtcloud-meta
+	url = https://github.com/quanttide/qtcloud-meta
+[submodule "apps/qtcloud-secret"]
+	path = apps/qtcloud-secret
+	url = https://github.com/quanttide/qtcloud-secret
+[submodule "apps/qtcloud-security"]
+	path = apps/qtcloud-security
+	url = https://github.com/quanttide/qtcloud-security
+[submodule "apps/qtcloud-work"]
+	path = apps/qtcloud-work
+	url = https://github.com/quanttide/qtcloud-work
+[submodule "apps/qtcode"]
+	path = apps/qtcode
+	url = https://github.com/quanttide/qtcode
+[submodule "apps/qtcustomer"]
+	path = apps/qtcustomer
+	url = https://github.com/quanttide/qtcustomer
+[submodule "apps/qtdocs"]
+	path = apps/qtdocs
+	url = https://github.com/quanttide/qtdocs
+[submodule "apps/qtdrama"]
+	path = apps/qtdrama
+	url = https://github.com/quanttide/qtdrama
+[submodule "apps/qtgame"]
+	path = apps/qtgame
+	url = https://github.com/quanttide/qtgame
+[submodule "apps/qtgame-love"]
+	path = apps/qtgame-love
+	url = https://github.com/quanttide/qtgame-love
+[submodule "apps/qtgame-merge"]
+	path = apps/qtgame-merge
+	url = https://github.com/quanttide/qtgame-merge
+[submodule "apps/qtgame-tycoon"]
+	path = apps/qtgame-tycoon
+	url = https://github.com/quanttide/qtgame-tycoon
+[submodule "apps/qtgame-war"]
+	path = apps/qtgame-war
+	url = https://github.com/quanttide/qtgame-war
+[submodule "apps/qtgame-weiqi"]
+	path = apps/qtgame-weiqi
+	url = https://github.com/quanttide/qtgame-weiqi
+[submodule "apps/qtgrowth"]
+	path = apps/qtgrowth
+	url = https://github.com/quanttide/qtgrowth
+[submodule "apps/qthealth"]
+	path = apps/qthealth
+	url = https://github.com/quanttide/qthealth
+[submodule "apps/qtstore"]
+	path = apps/qtstore
+	url = https://github.com/quanttide/qtstore
+[submodule "apps/qtstrategy"]
+	path = apps/qtstrategy
+	url = https://github.com/quanttide/qtstrategy
+[submodule "apps/qtsupport"]
+	path = apps/qtsupport
+	url = https://github.com/quanttide/qtsupport
+[submodule "apps/qttech"]
+	path = apps/qttech
+	url = https://github.com/quanttide/qttech
