@@ -120,9 +120,6 @@
 [submodule "apps/qtacademics"]
 	path = apps/qtacademics
 	url = https://github.com/quanttide/qtacademics.git
-[submodule "apps/qtaccount"]
-	path = apps/qtaccount
-	url = https://github.com/quanttide/qtaccount.git
 [submodule "apps/qtopen"]
 	path = apps/qtopen
 	url = https://github.com/quanttide/qtopen.git

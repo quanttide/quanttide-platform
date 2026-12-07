@@ -1,6 +1,7 @@
 # CHANGELOG
 
 ## [Unreleased]
+- 移除子模块 `apps/qtaccount`（量潮账号中心，已下线：仓库移交 quanttide-archive 归档；域名 account.quanttide.com 与 OSS 桶 qtaccount-studio 已清空）
 - 移除 404 子模块 `apps/qtbusiness`、`apps/qtfiction`（远端仓库已不存在）
 - 移除子模块 `apps/qtcloud-collab-provider`、`apps/qtcloud-collab-studio`、`apps/qtcloud-comm-provider`（三仓移交 quanttide-archive 组织归档）
 - 注册 `apps/qtcloud-create`（qtcloud-create）：创意工作台
