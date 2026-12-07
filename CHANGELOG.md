@@ -1,6 +1,35 @@
 # CHANGELOG
 
 ## [Unreleased]
+- 移除 404 子模块 `apps/qtbusiness`、`apps/qtfiction`（远端仓库已不存在）
+- 注册 `apps/qtcloud-collab-provider`（qtcloud-collab-provider）：协作云 provider 服务
+- 注册 `apps/qtcloud-collab-studio`（qtcloud-collab-studio）：协作云 studio 客户端
+- 注册 `apps/qtcloud-comm-provider`（qtcloud-comm-provider）：商贸云 provider 服务
+- 注册 `apps/qtcloud-create`（qtcloud-create）：创意工作台
+- 注册 `apps/qtcloud-crowd`（qtcloud-crowd）：众包云
+- 注册 `apps/qtcloud-execute`（qtcloud-execute）：执行云
+- 注册 `apps/qtcloud-feishu`（qtcloud-feishu）：飞书适配应用
+- 注册 `apps/qtcloud-learn`（qtcloud-learn）：学习云
+- 注册 `apps/qtcloud-meta`（qtcloud-meta）：元云
+- 注册 `apps/qtcloud-secret`（qtcloud-secret）：机密云
+- 注册 `apps/qtcloud-security`（qtcloud-security）：安全云
+- 注册 `apps/qtcloud-work`（qtcloud-work）：知识工作云
+- 注册 `apps/qtcode`（qtcode）：代码中心
+- 注册 `apps/qtcustomer`（qtcustomer）：客户中心
+- 注册 `apps/qtdocs`（qtdocs）：文档中心
+- 注册 `apps/qtdrama`（qtdrama）：影视业务入口
+- 注册 `apps/qtgame`（qtgame）：游戏业务入口
+- 注册 `apps/qtgame-love`（qtgame-love）：恋爱游戏
+- 注册 `apps/qtgame-merge`（qtgame-merge）：2048 合并游戏
+- 注册 `apps/qtgame-tycoon`（qtgame-tycoon）：模拟经营游戏
+- 注册 `apps/qtgame-war`（qtgame-war）：战旗兵棋
+- 注册 `apps/qtgame-weiqi`（qtgame-weiqi）：围棋对弈
+- 注册 `apps/qtgrowth`（qtgrowth）：增长中心
+- 注册 `apps/qthealth`（qthealth）：健康中心
+- 注册 `apps/qtstore`（qtstore）：门店中心
+- 注册 `apps/qtstrategy`（qtstrategy）：战略中心
+- 注册 `apps/qtsupport`（qtsupport）：客户支持官网
+- 注册 `apps/qttech`（qttech）：科技站
 - 注册 `apps/qtcloud-drama`（qtcloud-drama）：影视云，AI 短剧制作与运营的管理平台
 - bump `apps/qtcloud-market`（qtcloud-market）：site/v0.1.0 对外展示站上线（market.cloud.quanttide.com）
 - bump `apps/qtcloud-market`（qtcloud-market）：lite/v0.1.1——展示层级改为业务 > 画像、内容、渠道、活动
