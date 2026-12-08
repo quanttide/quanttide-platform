@@ -31,6 +31,9 @@ jobs:
             -d '*.quanttide.com' \
             -d '*.cloud.quanttide.com' \
             -d '*.execute.cloud.quanttide.com' \
+            -d studio.health.quanttide.com \
+            -d studio.agent.cloud.quanttide.com \
+            -d studio.docs.cloud.quanttide.com \
             --force || true
 
       - name: Install Python SDK
@@ -55,7 +58,7 @@ jobs:
           ALIYUN_ACCESS_KEY_ID: ${{ secrets.ALIYUN_ACCESS_KEY_ID }}
           ALIYUN_ACCESS_KEY_SECRET: ${{ secrets.ALIYUN_ACCESS_KEY_SECRET }}
         run: |
-          for d in quanttide.com founder.quanttide.com data.quanttide.com data.cloud.quanttide.com studio.execute.cloud.quanttide.com growth.quanttide.com code.quanttide.com docs.quanttide.com; do
+          for d in quanttide.com founder.quanttide.com data.quanttide.com data.cloud.quanttide.com studio.execute.cloud.quanttide.com growth.quanttide.com code.quanttide.com docs.quanttide.com strategy.quanttide.com crowd.quanttide.com asset.quanttide.com media.quanttide.com admin.quanttide.com health.quanttide.com crowd.cloud.quanttide.com asset.cloud.quanttide.com learn.cloud.quanttide.com execute.cloud.quanttide.com business.cloud.quanttide.com human.cloud.quanttide.com econ.cloud.quanttide.com agent.cloud.quanttide.com project.cloud.quanttide.com studio.health.quanttide.com studio.agent.cloud.quanttide.com studio.docs.cloud.quanttide.com; do
             code=$(curl -sk -o /dev/null -w "%{http_code}" "https://${d}" || true)
             echo "${d}: ${code}"
           done
