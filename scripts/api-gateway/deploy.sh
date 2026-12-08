@@ -2,7 +2,8 @@
 # 系统级 API 网关部署脚本（幂等）——传统版 Serverless，统一入口 api.quanttide.com
 #
 # 用法：ALIYUN_ACCESS_KEY_ID / ALIYUN_ACCESS_KEY_SECRET（或本地 aliyun 配置）
-#   bash scripts/api-gateway/deploy.sh
+#   bash scripts/api-gateway/deploy.sh                # 建缺失、改漂移、发布
+#   DRY_RUN=1 bash scripts/api-gateway/deploy.sh      # 只比对，不写（看漂移清单）
 #
 # 职责：
 #   1. 分组 qtcloud（已存在则跳过）
@@ -58,6 +59,10 @@ for g in d.get('ApiGroupAttributes',{}).get('ApiGroupAttribute',[]):
     if g['GroupName']=='$GROUP_NAME': print(g['GroupId'])
 " || true)
 if [ -z "$GROUP_ID" ]; then
+  if [ -n "${DRY_RUN:-}" ]; then
+    echo "分组 $GROUP_NAME 不存在（DRY_RUN 不创建）" >&2
+    exit 1
+  fi
   GROUP_ID=$(aliyun_retry aliyun cloudapi CreateApiGroup --GroupName "$GROUP_NAME" --Description "qtcloud" |
     "$PYTHON" -c "import json,sys; print(json.load(sys.stdin)['GroupId'])")
   echo "created group: $GROUP_ID"
@@ -74,6 +79,10 @@ APIS=(
   "qtcloud-auth-sms|POST|/qtcloud-auth/oauth/sms/send|/oauth/sms/send|$AUTH_FC"
   "qtcloud-auth-register|POST|/qtcloud-auth/oauth/register|/oauth/register|$AUTH_FC"
   "qtcloud-auth-userinfo|GET|/qtcloud-auth/userinfo|/userinfo|$AUTH_FC"
+  "qtcloud-auth-userinfo-update|POST|/qtcloud-auth/userinfo|/userinfo|$AUTH_FC"
+  "qtcloud-auth-tokens-create|POST|/qtcloud-auth/tokens|/tokens|$AUTH_FC"
+  "qtcloud-auth-tokens|GET|/qtcloud-auth/tokens|/tokens|$AUTH_FC"
+  "qtcloud-auth-token-revoke|DELETE|/qtcloud-auth/tokens/{id}|/tokens/{id}|$AUTH_FC"
   "qtcloud-auth-password-change|POST|/qtcloud-auth/oauth/password/change|/oauth/password/change|$AUTH_FC"
   "qtcloud-auth-admin-users|GET|/qtcloud-auth/admin/users|/admin/users|$AUTH_FC"
   "qtcloud-pay-accounts|POST|/qtcloud-pay/accounts|/accounts|$PAY_FC"
@@ -179,6 +188,39 @@ APIS=(
   "qtcloud-drama-video-delete|DELETE|/qtcloud-drama/videos/{name}|/videos/{name}|$DRAMA_FC"
 )
 
+# 线上定义与清单的逐字段比对（只读）：输出灰度描述，空字符串表示一致。
+# 注意用 -c 传代码而不是 heredoc——heredoc 会抢走管道的 stdin。
+read -r -d '' DIFF_PY <<'PY_DIFF' || true
+import json, sys
+d = json.loads(sys.stdin.read())
+method, reqpath, fc, svcpath, result = sys.argv[1:6]
+rc = d.get("RequestConfig", {}) or {}
+sc = d.get("ServiceConfig", {}) or {}
+diff = []
+if rc.get("RequestHttpMethod") != method:
+    diff.append("method %s→%s" % (rc.get("RequestHttpMethod"), method))
+if rc.get("RequestPath") != reqpath:
+    diff.append("reqpath %s→%s" % (rc.get("RequestPath"), reqpath))
+if sc.get("ServiceAddress") != fc:
+    diff.append("address %s→%s" % (sc.get("ServiceAddress"), fc))
+if sc.get("ServicePath") != svcpath:
+    diff.append("svcpath %s→%s" % (sc.get("ServicePath"), svcpath))
+# ServiceTimeout 单位不统一：CLI 建的是毫秒（60000），控制台建的是秒（60）。
+# 按秒归一后比较，否则会把 150 条语义相同的定义全判成漂移。
+raw_timeout = sc.get("ServiceTimeout")
+try:
+    secs = float(raw_timeout)
+    if secs >= 1000:
+        secs /= 1000
+except (TypeError, ValueError):
+    secs = None
+if secs != 60:
+    diff.append("timeout %s→60s" % raw_timeout)
+if d.get("ResultType") != result:
+    diff.append("result %s→%s" % (d.get("ResultType"), result))
+print("; ".join(diff))
+PY_DIFF
+
 for entry in "${APIS[@]}"; do
   IFS='|' read -r name method reqpath svcpath fc <<< "$entry"
   API_ID=$(aliyun_retry aliyun cloudapi DescribeApis --GroupId "$GROUP_ID" --ApiName "$name" --PageNumber 1 --PageSize 100 |
@@ -205,18 +247,37 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
     CONST_PARAMS="[{\"ServiceParameterName\":\"X-Qtcloud-Gateway-Secret\",\"Location\":\"HEAD\",\"ConstantValue\":\"$HUMAN_GATEWAY_SHARED_SECRET\",\"Description\":\"qtcloud-human gateway shared secret\"}]"
     EXTRA_ARGS+=(--constant-parameters "$CONST_PARAMS")
   fi
+  NEED_DEPLOY=1
   if [ -n "$API_ID" ]; then
-    echo "api exists: $name ($API_ID)"
+    # 已存在：逐个字段比对线上配置与本清单，一致就跳过——不再"存在即不管"
+    DIFF=$(aliyun_retry aliyun cloudapi DescribeApi --GroupId "$GROUP_ID" --ApiId "$API_ID" |
+      "$PYTHON" -c "$DIFF_PY" "$method" "$reqpath" "$fc" "$svcpath" "$RESULT_TYPE")
+    # recruitment 那批的共享密钥走 constant-parameters，不在比对字段里，一律强制刷新
     if [[ "$reqpath" == /qtcloud-human/api/v1/recruitment* ]]; then
-      aliyun_retry aliyun cloudapi modify-api \
-        --group-id "$GROUP_ID" --api-id "$API_ID" --api-name "$name" --description "$name" \
-        --request-config "$REQ" --service-config "$SVC" \
-        --request-parameters "$P_REQ" --service-parameters "$P_SVC" --service-parameters-map "$P_MAP" \
+      DIFF="${DIFF:+$DIFF; }constant-parameters 刷新"
+    fi
+    if [ -z "$DIFF" ]; then
+      echo "api unchanged: $name"
+      NEED_DEPLOY=0
+    elif [ -n "${DRY_RUN:-}" ]; then
+      echo "api drift: $name — $DIFF"
+      NEED_DEPLOY=0
+    else
+      echo "api drift: $name — $DIFF"
+      # 子命令与参数名都要驼峰：kebab 版 modify-api 在这套 CLI 上直接报错
+      aliyun_retry aliyun cloudapi ModifyApi \
+        --GroupId "$GROUP_ID" --ApiId "$API_ID" --ApiName "$name" --Description "$name" \
+        --RequestConfig "$REQ" --ServiceConfig "$SVC" \
+        --RequestParameters "$P_REQ" --ServiceParameters "$P_SVC" --ServiceParametersMap "$P_MAP" \
         "${EXTRA_ARGS[@]}" \
-        --visibility PUBLIC --auth-type ANONYMOUS --result-type "$RESULT_TYPE" --result-sample '{}' > /dev/null
-      echo "updated recruitment gateway secret: $name"
+        --Visibility PUBLIC --AuthType ANONYMOUS --ResultType "$RESULT_TYPE" --ResultSample '{}' > /dev/null
+      echo "updated api: $name ($API_ID)"
     fi
   else
+    if [ -n "${DRY_RUN:-}" ]; then
+      echo "api missing: $name (would create)"
+      continue
+    fi
     API_ID=$(aliyun_retry aliyun cloudapi CreateApi \
       --GroupId "$GROUP_ID" --ApiName "$name" --Description "$name" \
       --RequestConfig "$REQ" --ServiceConfig "$SVC" \
@@ -226,7 +287,9 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
       "$PYTHON" -c "import json,sys; print(json.load(sys.stdin)['ApiId'])")
     echo "created api: $name ($API_ID)"
   fi
-  aliyun_retry aliyun cloudapi DeployApi --GroupId "$GROUP_ID" --ApiId "$API_ID" --StageName RELEASE --Description "deploy.sh" > /dev/null 2>&1 || true
+  if [ "${NEED_DEPLOY:-1}" = "1" ]; then
+    aliyun_retry aliyun cloudapi DeployApi --GroupId "$GROUP_ID" --ApiId "$API_ID" --StageName RELEASE --Description "deploy.sh" > /dev/null 2>&1 || true
+  fi
 done
 
 # ── 3. DNS 记录（幂等） ──
