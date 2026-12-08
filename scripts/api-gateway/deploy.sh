@@ -30,6 +30,8 @@ EXECUTE_FC="http://qtcloudute-prod-boyqzkoffr.cn-hangzhou.fcapp.run"
 QTFUNDER_FC="https://qtfounder-prod-hwqnwikxtn.cn-hangzhou.fcapp.run"
 DRAMA_FC="http://qtcloudprovider-zwmhypnwow.cn-hangzhou.fcapp.run"
 CREATE_FC="https://qtcloudate-prod-lsqdrnspqh.cn-hangzhou.fcapp.run"
+QTCLASS_FC="http://qtclass-prod-gfsxhjdbjt.cn-hangzhou.fcapp.run"
+QTDATA_FC="http://qtdata-prod-qrjvmoikjm.cn-hangzhou.fcapp.run"
 HUMAN_GATEWAY_SHARED_SECRET="${QTCLOUD_HUMAN_GATEWAY_SHARED_SECRET:-}"
 
 # retry：aliyun CLI 偶发 DNS 超时（本地网络），重试 8 次
@@ -118,6 +120,16 @@ APIS=(
   "qtcloud-delib-topic-debate|POST|/qtcloud-delib/topics/{id}/debate|/topics/{id}/debate|$DELIB_FC"
   "qtcloud-delib-topic-vote|POST|/qtcloud-delib/topics/{id}/vote|/topics/{id}/vote|$DELIB_FC"
   "qtcloud-delib-topic-close|POST|/qtcloud-delib/topics/{id}/close|/topics/{id}/close|$DELIB_FC"
+  # qtclass：内容与身份（仓内自持内容 + /me 转发 qtcloud-auth）
+  "qtclass-healthz|GET|/qtclass/healthz|/healthz|$QTCLASS_FC"
+  "qtclass-courses|GET|/qtclass/courses|/courses|$QTCLASS_FC"
+  "qtclass-cohorts|GET|/qtclass/cohorts|/cohorts|$QTCLASS_FC"
+  "qtclass-content|GET|/qtclass/content|/content|$QTCLASS_FC"
+  "qtclass-me|GET|/qtclass/me|/me|$QTCLASS_FC"
+  # qtdata：健康检查与内容下发。CRUD（/api/v1/qtdata/*）暂不挂网关——
+  # 容器内 store 落 /tmp，实例重启即失，等 S3 驱动落地再开写入口。
+  "qtdata-health|GET|/qtdata/health|/health|$QTDATA_FC"
+  "qtdata-content|GET|/qtdata/content|/content|$QTDATA_FC"
   "qtcloud-human-healthz|GET|/qtcloud-human/healthz|/healthz|$HUMAN_FC"
   "qtcloud-human-timesheets|GET|/qtcloud-human/timesheets|/timesheets|$HUMAN_FC"
   "qtcloud-human-timesheets-post|POST|/qtcloud-human/timesheets|/timesheets|$HUMAN_FC"
