@@ -213,3 +213,6 @@
 [submodule "apps/qttech"]
 	path = apps/qttech
 	url = https://github.com/quanttide/qttech
+[submodule "apps/qtgame-2048"]
+	path = apps/qtgame-2048
+	url = https://github.com/quanttide/qtgame-2048.git

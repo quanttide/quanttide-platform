@@ -1,6 +1,7 @@
 # CHANGELOG
 
 ## [Unreleased]
+- 注册 `apps/qtgame-2048`（qtgame-2048）：2048 合成游戏（分离自 qtgame-merge，站点 2048.game.quanttide.com）
 - 移除子模块 `apps/qtaccount`（量潮账号中心，已下线：仓库移交 quanttide-archive 归档；域名 account.quanttide.com 与 OSS 桶 qtaccount-studio 已清空）
 - 移除 404 子模块 `apps/qtbusiness`、`apps/qtfiction`（远端仓库已不存在）
 - 组织主页移除已下线的「量潮商务中心」链接（business.quanttide.com 域名与 OSS 桶 qtbusiness-site 已删除，其 deploy-site 流水线随之撤掉）

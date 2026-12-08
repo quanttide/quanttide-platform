@@ -71,8 +71,9 @@ quanttide-platform/
 | qtdrama | 影视业务入口 | — |
 | qtfounder | 创始人项目（创作现场） | site/v0.1.0-beta.2 |
 | qtgame | 游戏业务入口 | — |
+| qtgame-2048 | 2048 合成游戏 | — |
 | qtgame-love | 恋爱游戏 | — |
-| qtgame-merge | 2048 合并游戏 | — |
+| qtgame-merge | 合并类游戏合集 | — |
 | qtgame-tycoon | 模拟经营游戏 | — |
 | qtgame-war | 战旗兵棋 | — |
 | qtgame-weiqi | 围棋对弈 | — |
