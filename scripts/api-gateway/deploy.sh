@@ -243,7 +243,11 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
   fi
   EXTRA_ARGS=()
   if [[ "$reqpath" == /qtcloud-human/api/v1/recruitment* ]]; then
-    test -n "$HUMAN_GATEWAY_SHARED_SECRET" || { echo "QTCLOUD_HUMAN_GATEWAY_SHARED_SECRET is required for qtcloud-human recruitment APIs." >&2; exit 1; }
+    # 缺密钥只跳过 recruitment 这批，不要整跑退出——否则后面的路由连"有没有漂移"都查不到
+    if [ -z "$HUMAN_GATEWAY_SHARED_SECRET" ]; then
+      echo "skip: $name（缺 QTCLOUD_HUMAN_GATEWAY_SHARED_SECRET）"
+      continue
+    fi
     CONST_PARAMS="[{\"ServiceParameterName\":\"X-Qtcloud-Gateway-Secret\",\"Location\":\"HEAD\",\"ConstantValue\":\"$HUMAN_GATEWAY_SHARED_SECRET\",\"Description\":\"qtcloud-human gateway shared secret\"}]"
     EXTRA_ARGS+=(--constant-parameters "$CONST_PARAMS")
   fi
