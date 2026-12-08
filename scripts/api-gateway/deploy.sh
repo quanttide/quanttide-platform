@@ -135,6 +135,10 @@ APIS=(
   "qtclass-cohorts|GET|/qtclass/cohorts|/cohorts|$QTCLASS_FC"
   "qtclass-content|GET|/qtclass/content|/content|$QTCLASS_FC"
   "qtclass-me|GET|/qtclass/me|/me|$QTCLASS_FC"
+  # 报名：POST 写一条记录、GET 取自己的名单。身份仍由 provider 转 qtcloud-auth 核对，
+  # 网关只做转发；报名记录现阶段落函数本地盘（/tmp），容器回收会丢，见 qtclass provider ROADMAP。
+  "qtclass-enroll|POST|/qtclass/enroll|/enroll|$QTCLASS_FC"
+  "qtclass-enrollments|GET|/qtclass/enrollments|/enrollments|$QTCLASS_FC"
   # qtdata：健康检查与内容下发。CRUD（/api/v1/qtdata/*）暂不挂网关——
   # 容器内 store 落 /tmp，实例重启即失，等 S3 驱动落地再开写入口。
   "qtdata-health|GET|/qtdata/health|/health|$QTDATA_FC"
