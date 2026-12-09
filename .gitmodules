@@ -165,9 +165,6 @@
 [submodule "apps/qtcloud-work"]
 	path = apps/qtcloud-work
 	url = https://github.com/quanttide/qtcloud-work
-[submodule "apps/qtcode"]
-	path = apps/qtcode
-	url = https://github.com/quanttide/qtcode
 [submodule "apps/qtcustomer"]
 	path = apps/qtcustomer
 	url = https://github.com/quanttide/qtcustomer

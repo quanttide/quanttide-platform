@@ -25,7 +25,6 @@ CDN_DOMAINS = [
     "data.cloud.quanttide.com",
     "studio.execute.cloud.quanttide.com",
     "growth.quanttide.com",
-    "code.quanttide.com",
     "support.quanttide.com",
     "delib.cloud.quanttide.com",
     "docs.quanttide.com",

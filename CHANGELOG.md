@@ -1,6 +1,9 @@
-# CHANGELOG
-
 ## [Unreleased]
+
+### Removed
+
+- 移除 `apps/qtcode` 子模块；SSL 续期域名清单去掉 `code.quanttide.com`（站点已下线、仓库归档到 quanttide-archive）
+
 - 注册 `apps/qtgame-2048`（qtgame-2048）：2048 合成游戏（分离自 qtgame-merge，站点 2048.game.quanttide.com）
 - 移除子模块 `apps/qtaccount`（量潮账号中心，已下线：仓库移交 quanttide-archive 归档；域名 account.quanttide.com 与 OSS 桶 qtaccount-studio 已清空）
 - 移除 404 子模块 `apps/qtbusiness`、`apps/qtfiction`（远端仓库已不存在）
