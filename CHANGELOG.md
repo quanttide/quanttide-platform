@@ -2,6 +2,7 @@
 
 ### Removed
 
+- 清空过时 `docs/dev-guide/roadmap.md`（qtcloud-knowl-cli v0.2、qtcloud-devops-cli v0.2 两条均已过时，基础设施方向另行成文）；`AGENTS.md` 文档地图与同步清单中的对应条目一并移除
 - 移除 `apps/qtcode` 子模块；SSL 续期域名清单去掉 `code.quanttide.com`（站点已下线、仓库归档到 quanttide-archive）
 
 - 注册 `apps/qtgame-2048`（qtgame-2048）：2048 合成游戏（分离自 qtgame-merge，站点 2048.game.quanttide.com）
