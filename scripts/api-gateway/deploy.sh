@@ -141,10 +141,12 @@ APIS=(
   "qtclass-enrollments|GET|/qtclass/enrollments|/enrollments|$QTCLASS_FC"
   # 后台报名视图：管理员角色由 provider 拿身份云 userinfo 的 role 判定，网关只转发
   "qtclass-admin-enrollments|GET|/qtclass/admin/enrollments|/admin/enrollments|$QTCLASS_FC"
-  # qtdata：健康检查与内容下发。CRUD（/api/v1/qtdata/*）暂不挂网关——
-  # 容器内 store 落 /tmp，实例重启即失，等 S3 驱动落地再开写入口。
-  "qtdata-health|GET|/qtdata/health|/health|$QTDATA_FC"
+  # qtdata：健康检查、内容下发与配方维护。写入由 provider 做身份云鉴权，网关只透传 Authorization；
+  # 领域 CRUD（/datasets、/projects、/tasks）仍不挂网关。健康检查后端随 provider 统一为 /healthz。
+  "qtdata-healthz|GET|/qtdata/healthz|/healthz|$QTDATA_FC"
   "qtdata-content|GET|/qtdata/content|/content|$QTDATA_FC"
+  "qtdata-content-recipes|GET|/qtdata/content/recipes|/content/recipes|$QTDATA_FC"
+  "qtdata-content-recipes-put|PUT|/qtdata/content/recipes|/content/recipes|$QTDATA_FC"
   "qtcloud-human-healthz|GET|/qtcloud-human/healthz|/healthz|$HUMAN_FC"
   "qtcloud-human-timesheets|GET|/qtcloud-human/timesheets|/timesheets|$HUMAN_FC"
   "qtcloud-human-timesheets-post|POST|/qtcloud-human/timesheets|/timesheets|$HUMAN_FC"
