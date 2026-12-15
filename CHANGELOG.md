@@ -1,5 +1,6 @@
 ## [Unreleased]
 
+- 移除 `apps/qtgame-2048`、`apps/qtgame-tycoon`、`apps/qtgame-war`：它们不是平台，不该挂在平台范畴仓（归 `domains/quanttide-game` 的 apps 即可）；README 清单同步
 ### Removed
 
 - 清空过时 `docs/dev-guide/roadmap.md`（qtcloud-knowl-cli v0.2、qtcloud-devops-cli v0.2 两条均已过时，基础设施方向另行成文）；`AGENTS.md` 文档地图与同步清单中的对应条目一并移除

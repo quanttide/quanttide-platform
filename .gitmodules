@@ -183,12 +183,6 @@
 [submodule "apps/qtgame-merge"]
 	path = apps/qtgame-merge
 	url = https://github.com/quanttide/qtgame-merge
-[submodule "apps/qtgame-tycoon"]
-	path = apps/qtgame-tycoon
-	url = https://github.com/quanttide/qtgame-tycoon
-[submodule "apps/qtgame-war"]
-	path = apps/qtgame-war
-	url = https://github.com/quanttide/qtgame-war
 [submodule "apps/qtgame-weiqi"]
 	path = apps/qtgame-weiqi
 	url = https://github.com/quanttide/qtgame-weiqi
@@ -210,6 +204,3 @@
 [submodule "apps/qttech"]
 	path = apps/qttech
 	url = https://github.com/quanttide/qttech
-[submodule "apps/qtgame-2048"]
-	path = apps/qtgame-2048
-	url = https://github.com/quanttide/qtgame-2048.git
