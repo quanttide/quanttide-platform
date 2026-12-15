@@ -52,6 +52,9 @@
 [submodule "apps/qtcloud-code"]
 	path = apps/qtcloud-code
 	url = https://github.com/quanttide/qtcloud-code
+[submodule "apps/qtcloud-docs"]
+	path = apps/qtcloud-docs
+	url = https://github.com/quanttide/qtcloud-docs
 [submodule "apps/qtcloud-health"]
 	path = apps/qtcloud-health
 	url = https://github.com/quanttide/qtcloud-health
