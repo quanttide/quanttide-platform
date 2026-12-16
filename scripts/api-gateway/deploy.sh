@@ -180,6 +180,8 @@ APIS=(
   "qtrecurit-candidate-query-token|POST|/qtrecurit/candidates/{id}/query-token|/candidates/{id}/query-token|$QTRECURIT_FC"
   "qtrecurit-candidate-query-token-revoke|DELETE|/qtrecurit/candidates/{id}/query-token|/candidates/{id}/query-token|$QTRECURIT_FC"
   "qtrecurit-me|GET|/qtrecurit/me|/me|$QTRECURIT_FC"
+  "qtrecurit-me-position-put|PUT|/qtrecurit/me/position|/me/position|$QTRECURIT_FC"
+  "qtrecurit-me-records-post|POST|/qtrecurit/me/records|/me/records|$QTRECURIT_FC"
   "qtcloud-human-healthz|GET|/qtcloud-human/healthz|/healthz|$HUMAN_FC"
   "qtcloud-human-timesheets|GET|/qtcloud-human/timesheets|/timesheets|$HUMAN_FC"
   "qtcloud-human-timesheets-post|POST|/qtcloud-human/timesheets|/timesheets|$HUMAN_FC"
