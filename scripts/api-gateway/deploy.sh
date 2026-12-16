@@ -98,7 +98,7 @@ APIS=(
   "qtcloud-delib-resolutions|GET|/qtcloud-delib/resolutions|/resolutions|$DELIB_FC"
   "qtcloud-delib-resolutions-post|POST|/qtcloud-delib/resolutions|/resolutions|$DELIB_FC"
   "qtcloud-delib-resolution-delete|DELETE|/qtcloud-delib/resolutions/{name}|/resolutions/{name}|$DELIB_FC"
-  # qtcloud-course：课程树 Course → Lesson → Scene，Criterion 为子资源（24 条路由全挂）
+  # qtcloud-course：课程树 Course → Lesson → Scene，Criterion 为子资源，方案组装挂课程下（34 条路由全挂）
   "qtcloud-course-health|GET|/qtcloud-course/health|/healthz|$COURSE_FC"
   "qtcloud-course-courses|GET|/qtcloud-course/courses|/courses|$COURSE_FC"
   "qtcloud-course-courses-post|POST|/qtcloud-course/courses|/courses|$COURSE_FC"
@@ -125,6 +125,14 @@ APIS=(
   "qtcloud-course-lesson-criteria-post|POST|/qtcloud-course/lessons/{lessonId}/criteria|/lessons/{lessonId}/criteria|$COURSE_FC"
   "qtcloud-course-scene-criteria|GET|/qtcloud-course/scenes/{sceneId}/criteria|/scenes/{sceneId}/criteria|$COURSE_FC"
   "qtcloud-course-scene-criteria-post|POST|/qtcloud-course/scenes/{sceneId}/criteria|/scenes/{sceneId}/criteria|$COURSE_FC"
+  "qtcloud-course-course-blueprint|GET|/qtcloud-course/courses/{courseId}/blueprint|/courses/{courseId}/blueprint|$COURSE_FC"
+  "qtcloud-course-course-blueprint-put|PUT|/qtcloud-course/courses/{courseId}/blueprint|/courses/{courseId}/blueprint|$COURSE_FC"
+  "qtcloud-course-course-examples|GET|/qtcloud-course/courses/{courseId}/examples|/courses/{courseId}/examples|$COURSE_FC"
+  "qtcloud-course-course-example|GET|/qtcloud-course/courses/{courseId}/examples/{version}|/courses/{courseId}/examples/{version}|$COURSE_FC"
+  "qtcloud-course-course-example-put|PUT|/qtcloud-course/courses/{courseId}/examples/{version}|/courses/{courseId}/examples/{version}|$COURSE_FC"
+  "qtcloud-course-course-prompt|GET|/qtcloud-course/courses/{courseId}/prompt/{example}/{lessonId}|/courses/{courseId}/prompt/{example}/{lessonId}|$COURSE_FC"
+  "qtcloud-course-course-plans|GET|/qtcloud-course/courses/{courseId}/plans|/courses/{courseId}/plans|$COURSE_FC"
+  "qtcloud-course-course-plans-post|POST|/qtcloud-course/courses/{courseId}/plans|/courses/{courseId}/plans|$COURSE_FC"
   "qtcloud-finance-budgets|GET|/qtcloud-finance/budgets|/budgets|$FINANCE_FC"
   "qtcloud-finance-budgets-post|POST|/qtcloud-finance/budgets|/budgets|$FINANCE_FC"
   "qtcloud-finance-budget|GET|/qtcloud-finance/budgets/{id}|/budgets/{id}|$FINANCE_FC"
