@@ -189,18 +189,12 @@
 [submodule "apps/qtgame-weiqi"]
 	path = apps/qtgame-weiqi
 	url = https://github.com/quanttide/qtgame-weiqi
-[submodule "apps/qtgrowth"]
-	path = apps/qtgrowth
-	url = https://github.com/quanttide/qtgrowth
 [submodule "apps/qthealth"]
 	path = apps/qthealth
 	url = https://github.com/quanttide/qthealth
 [submodule "apps/qtstore"]
 	path = apps/qtstore
 	url = https://github.com/quanttide/qtstore
-[submodule "apps/qtstrategy"]
-	path = apps/qtstrategy
-	url = https://github.com/quanttide/qtstrategy
 [submodule "apps/qtsupport"]
 	path = apps/qtsupport
 	url = https://github.com/quanttide/qtsupport

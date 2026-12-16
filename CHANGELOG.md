@@ -1,5 +1,6 @@
 ## [Unreleased]
 
+- 移除 `apps/qtgrowth`、`apps/qtstrategy`：仓库归档至 quanttide-archive，其 site 改组为 `qtcloud-growth` / `qtcloud-strategy` 的 `src/lite`；README 清单同步
 - 移除 `apps/qtgame-2048`、`apps/qtgame-tycoon`、`apps/qtgame-war`：它们不是平台，不该挂在平台范畴仓（归 `domains/quanttide-game` 的 apps 即可）；README 清单同步
 ### Removed
 

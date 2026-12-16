@@ -74,12 +74,10 @@ quanttide-platform/
 | qtgame-love | 恋爱游戏 | — |
 | qtgame-merge | 合并类游戏合集 | — |
 | qtgame-weiqi | 围棋对弈 | — |
-| qtgrowth | 增长中心 | — |
 | qthealth | 健康中心 | — |
 | qtmedia | 媒体中心 | site/v0.1.7 |
 | qtrecurit | 招聘 | site/v0.1.0-beta.4 |
 | qtstore | 门店中心 | — |
-| qtstrategy | 战略中心 | — |
 | qtsupport | 客户支持官网 | — |
 | qttech | 科技站 | — |
 | qtweb | 官网 | v0.1.0-alpha.1 |
