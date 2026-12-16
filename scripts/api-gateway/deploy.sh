@@ -162,6 +162,8 @@ APIS=(
   "qtrecurit-candidate|GET|/qtrecurit/candidates/{id}|/candidates/{id}|$QTRECURIT_FC"
   "qtrecurit-candidate-put|PUT|/qtrecurit/candidates/{id}|/candidates/{id}|$QTRECURIT_FC"
   "qtrecurit-candidate-delete|DELETE|/qtrecurit/candidates/{id}|/candidates/{id}|$QTRECURIT_FC"
+  "qtrecurit-candidate-query-token|POST|/qtrecurit/candidates/{id}/query-token|/candidates/{id}/query-token|$QTRECURIT_FC"
+  "qtrecurit-candidate-query-token-revoke|DELETE|/qtrecurit/candidates/{id}/query-token|/candidates/{id}/query-token|$QTRECURIT_FC"
   "qtrecurit-me|GET|/qtrecurit/me|/me|$QTRECURIT_FC"
   "qtcloud-human-healthz|GET|/qtcloud-human/healthz|/healthz|$HUMAN_FC"
   "qtcloud-human-timesheets|GET|/qtcloud-human/timesheets|/timesheets|$HUMAN_FC"
