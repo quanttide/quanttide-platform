@@ -161,27 +161,25 @@ APIS=(
   "qtdata-content|GET|/qtdata/content|/content|$QTDATA_FC"
   "qtdata-content-recipes|GET|/qtdata/content/recipes|/content/recipes|$QTDATA_FC"
   "qtdata-content-recipes-put|PUT|/qtdata/content/recipes|/content/recipes|$QTDATA_FC"
-  # qtrecurit：招聘数据面（考核说明、候选人档案与查询凭证）。写入由 provider 经 qtcloud-auth 核对 role=admin，
-  # 网关只透传 Authorization；候选人自查询凭 query_token。
+  # qtrecurit：招聘数据面（申请提交、候选人档案与岗位）。申请提交公开，内部读写由 provider 经
+  # qtcloud-auth 核对 role=admin，网关只透传 Authorization。
   "qtrecurit-healthz|GET|/qtrecurit/healthz|/healthz|$QTRECURIT_FC"
   "qtrecurit-policies|GET|/qtrecurit/policies|/policies|$QTRECURIT_FC"
   "qtrecurit-policy|GET|/qtrecurit/policies/{id}|/policies/{id}|$QTRECURIT_FC"
   "qtrecurit-criteria|GET|/qtrecurit/criteria|/criteria|$QTRECURIT_FC"
   "qtrecurit-criterion|GET|/qtrecurit/criteria/{id}|/criteria/{id}|$QTRECURIT_FC"
-  "qtrecurit-assessments|GET|/qtrecurit/assessments|/assessments|$QTRECURIT_FC"
-  "qtrecurit-assessment|GET|/qtrecurit/assessments/{id}|/assessments/{id}|$QTRECURIT_FC"
   "qtrecurit-positions|GET|/qtrecurit/positions|/positions|$QTRECURIT_FC"
   "qtrecurit-position|GET|/qtrecurit/positions/{id}|/positions/{id}|$QTRECURIT_FC"
+  "qtrecurit-applications-post|POST|/qtrecurit/applications|/applications|$QTRECURIT_FC"
+  "qtrecurit-applications|GET|/qtrecurit/applications|/applications|$QTRECURIT_FC"
+  "qtrecurit-application|GET|/qtrecurit/applications/{id}|/applications/{id}|$QTRECURIT_FC"
+  "qtrecurit-application-put|PUT|/qtrecurit/applications/{id}|/applications/{id}|$QTRECURIT_FC"
+  "qtrecurit-application-delete|DELETE|/qtrecurit/applications/{id}|/applications/{id}|$QTRECURIT_FC"
   "qtrecurit-candidates|GET|/qtrecurit/candidates|/candidates|$QTRECURIT_FC"
   "qtrecurit-candidates-post|POST|/qtrecurit/candidates|/candidates|$QTRECURIT_FC"
   "qtrecurit-candidate|GET|/qtrecurit/candidates/{id}|/candidates/{id}|$QTRECURIT_FC"
   "qtrecurit-candidate-put|PUT|/qtrecurit/candidates/{id}|/candidates/{id}|$QTRECURIT_FC"
   "qtrecurit-candidate-delete|DELETE|/qtrecurit/candidates/{id}|/candidates/{id}|$QTRECURIT_FC"
-  "qtrecurit-candidate-query-token|POST|/qtrecurit/candidates/{id}/query-token|/candidates/{id}/query-token|$QTRECURIT_FC"
-  "qtrecurit-candidate-query-token-revoke|DELETE|/qtrecurit/candidates/{id}/query-token|/candidates/{id}/query-token|$QTRECURIT_FC"
-  "qtrecurit-me|GET|/qtrecurit/me|/me|$QTRECURIT_FC"
-  "qtrecurit-me-position-put|PUT|/qtrecurit/me/position|/me/position|$QTRECURIT_FC"
-  "qtrecurit-me-records-post|POST|/qtrecurit/me/records|/me/records|$QTRECURIT_FC"
   "qtcloud-human-healthz|GET|/qtcloud-human/healthz|/healthz|$HUMAN_FC"
   "qtcloud-human-timesheets|GET|/qtcloud-human/timesheets|/timesheets|$HUMAN_FC"
   "qtcloud-human-timesheets-post|POST|/qtcloud-human/timesheets|/timesheets|$HUMAN_FC"
@@ -337,6 +335,36 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
   if [ "${NEED_DEPLOY:-1}" = "1" ]; then
     aliyun_retry aliyun cloudapi DeployApi --GroupId "$GROUP_ID" --ApiId "$API_ID" --StageName RELEASE --Description "deploy.sh" > /dev/null 2>&1 || true
   fi
+done
+
+# 已下线 API 清理：从清单移除的旧路由按名幂等删除，避免网关残留
+STALE_APIS=(
+  "qtrecurit-assessments"
+  "qtrecurit-assessment"
+  "qtrecurit-candidate-query-token"
+  "qtrecurit-candidate-query-token-revoke"
+  "qtrecurit-me"
+  "qtrecurit-me-position-put"
+  "qtrecurit-me-records-post"
+)
+for name in "${STALE_APIS[@]}"; do
+  API_ID=$(aliyun_retry aliyun cloudapi DescribeApis --GroupId "$GROUP_ID" --ApiName "$name" --PageNumber 1 --PageSize 100 |
+    "$PYTHON" -c "
+import json,sys
+d=json.load(sys.stdin)
+for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
+    if a['ApiName']=='$name': print(a['ApiId'])
+" || true)
+  if [ -z "$API_ID" ]; then
+    continue
+  fi
+  if [ -n "${DRY_RUN:-}" ]; then
+    echo "stale api: $name (would delete)"
+    continue
+  fi
+  aliyun_retry aliyun cloudapi AbolishApi --GroupId "$GROUP_ID" --ApiId "$API_ID" --StageName RELEASE > /dev/null 2>&1 || true
+  aliyun_retry aliyun cloudapi DeleteApi --GroupId "$GROUP_ID" --ApiId "$API_ID" > /dev/null
+  echo "deleted stale api: $name ($API_ID)"
 done
 
 # ── 3. DNS 记录（幂等） ──
