@@ -80,6 +80,8 @@ APIS=(
   "qtcloud-auth-sms|POST|/qtcloud-auth/oauth/sms/send|/oauth/sms/send|$AUTH_FC"
   "qtcloud-auth-email-send|POST|/qtcloud-auth/oauth/email/send|/oauth/email/send|$AUTH_FC"
   "qtcloud-auth-email-verify|POST|/qtcloud-auth/oauth/email/verify|/oauth/email/verify|$AUTH_FC"
+  "qtcloud-auth-email-change|POST|/qtcloud-auth/oauth/email/change|/oauth/email/change|$AUTH_FC"
+  "qtcloud-auth-email-change-verify|POST|/qtcloud-auth/oauth/email/change/verify|/oauth/email/change/verify|$AUTH_FC"
   "qtcloud-auth-phone-bind|POST|/qtcloud-auth/oauth/phone/bind|/oauth/phone/bind|$AUTH_FC"
   "qtcloud-auth-register|POST|/qtcloud-auth/oauth/register|/oauth/register|$AUTH_FC"
   "qtcloud-auth-userinfo|GET|/qtcloud-auth/userinfo|/userinfo|$AUTH_FC"
