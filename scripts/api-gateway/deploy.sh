@@ -160,6 +160,8 @@ APIS=(
   "qtrecurit-criterion|GET|/qtrecurit/criteria/{id}|/criteria/{id}|$QTRECURIT_FC"
   "qtrecurit-assessments|GET|/qtrecurit/assessments|/assessments|$QTRECURIT_FC"
   "qtrecurit-assessment|GET|/qtrecurit/assessments/{id}|/assessments/{id}|$QTRECURIT_FC"
+  "qtrecurit-positions|GET|/qtrecurit/positions|/positions|$QTRECURIT_FC"
+  "qtrecurit-position|GET|/qtrecurit/positions/{id}|/positions/{id}|$QTRECURIT_FC"
   "qtrecurit-candidates|GET|/qtrecurit/candidates|/candidates|$QTRECURIT_FC"
   "qtrecurit-candidates-post|POST|/qtrecurit/candidates|/candidates|$QTRECURIT_FC"
   "qtrecurit-candidate|GET|/qtrecurit/candidates/{id}|/candidates/{id}|$QTRECURIT_FC"
