@@ -34,6 +34,7 @@ CREATE_FC="https://qtcloudate-prod-lsqdrnspqh.cn-hangzhou.fcapp.run"
 QTCLASS_FC="http://qtclass-prod-gfsxhjdbjt.cn-hangzhou.fcapp.run"
 QTDATA_FC="http://qtdata-prod-qrjvmoikjm.cn-hangzhou.fcapp.run"
 QTRECURIT_FC="https://qtrecurit-prod-caclwiwhtv.cn-hangzhou.fcapp.run"
+QTCLOUD_FC="https://qtcloud-prod-assxhjdbjh.cn-hangzhou.fcapp.run"
 HUMAN_GATEWAY_SHARED_SECRET="${QTCLOUD_HUMAN_GATEWAY_SHARED_SECRET:-}"
 
 # retry：aliyun CLI 偶发 DNS 超时（本地网络），重试 8 次
@@ -91,6 +92,34 @@ APIS=(
   "qtcloud-auth-token-revoke|DELETE|/qtcloud-auth/tokens/{id}|/tokens/{id}|$AUTH_FC"
   "qtcloud-auth-password-change|POST|/qtcloud-auth/oauth/password/change|/oauth/password/change|$AUTH_FC"
   "qtcloud-auth-admin-users|GET|/qtcloud-auth/admin/users|/admin/users|$AUTH_FC"
+  # qtcloud provider：产品入口、结构清单、租户、项目、类别、资源与项目凭据
+  "qtcloud-healthz|GET|/qtcloud/healthz|/healthz|$QTCLOUD_FC"
+  "qtcloud-products|GET|/qtcloud/products|/products|$QTCLOUD_FC"
+  "qtcloud-product|GET|/qtcloud/products/{product}|/products/{product}|$QTCLOUD_FC"
+  "qtcloud-product-put|PUT|/qtcloud/products/{product}|/products/{product}|$QTCLOUD_FC"
+  "qtcloud-product-surface-put|PUT|/qtcloud/products/{product}/surfaces/{surface}|/products/{product}/surfaces/{surface}|$QTCLOUD_FC"
+  "qtcloud-product-surface-delete|DELETE|/qtcloud/products/{product}/surfaces/{surface}|/products/{product}/surfaces/{surface}|$QTCLOUD_FC"
+  "qtcloud-metadata|GET|/qtcloud/metadata|/metadata|$QTCLOUD_FC"
+  "qtcloud-metadata-check|GET|/qtcloud/metadata/check|/metadata/check|$QTCLOUD_FC"
+  "qtcloud-metadata-put|PUT|/qtcloud/metadata|/metadata|$QTCLOUD_FC"
+  "qtcloud-metadata-apply|POST|/qtcloud/metadata/apply|/metadata/apply|$QTCLOUD_FC"
+  "qtcloud-tenants|GET|/qtcloud/tenants|/tenants|$QTCLOUD_FC"
+  "qtcloud-projects|GET|/qtcloud/projects|/projects|$QTCLOUD_FC"
+  "qtcloud-projects-post|POST|/qtcloud/projects|/projects|$QTCLOUD_FC"
+  "qtcloud-project|GET|/qtcloud/projects/{project}|/projects/{project}|$QTCLOUD_FC"
+  "qtcloud-project-patch|PATCH|/qtcloud/projects/{project}|/projects/{project}|$QTCLOUD_FC"
+  "qtcloud-project-delete|DELETE|/qtcloud/projects/{project}|/projects/{project}|$QTCLOUD_FC"
+  "qtcloud-project-categories|GET|/qtcloud/projects/{project}/categories|/projects/{project}/categories|$QTCLOUD_FC"
+  "qtcloud-project-category|GET|/qtcloud/projects/{project}/categories/{category}|/projects/{project}/categories/{category}|$QTCLOUD_FC"
+  "qtcloud-project-category-put|PUT|/qtcloud/projects/{project}/categories/{category}|/projects/{project}/categories/{category}|$QTCLOUD_FC"
+  "qtcloud-project-category-delete|DELETE|/qtcloud/projects/{project}/categories/{category}|/projects/{project}/categories/{category}|$QTCLOUD_FC"
+  "qtcloud-project-resources|GET|/qtcloud/projects/{project}/categories/{category}/resources|/projects/{project}/categories/{category}/resources|$QTCLOUD_FC"
+  "qtcloud-project-resource|GET|/qtcloud/projects/{project}/categories/{category}/resources/{resource}|/projects/{project}/categories/{category}/resources/{resource}|$QTCLOUD_FC"
+  "qtcloud-project-resource-put|PUT|/qtcloud/projects/{project}/categories/{category}/resources/{resource}|/projects/{project}/categories/{category}/resources/{resource}|$QTCLOUD_FC"
+  "qtcloud-project-resource-delete|DELETE|/qtcloud/projects/{project}/categories/{category}/resources/{resource}|/projects/{project}/categories/{category}/resources/{resource}|$QTCLOUD_FC"
+  "qtcloud-project-tokens|GET|/qtcloud/projects/{project}/tokens|/projects/{project}/tokens|$QTCLOUD_FC"
+  "qtcloud-project-tokens-post|POST|/qtcloud/projects/{project}/tokens|/projects/{project}/tokens|$QTCLOUD_FC"
+  "qtcloud-project-token-delete|DELETE|/qtcloud/projects/{project}/tokens/{tokenId}|/projects/{project}/tokens/{tokenId}|$QTCLOUD_FC"
   "qtcloud-pay-accounts|POST|/qtcloud-pay/accounts|/accounts|$PAY_FC"
   "qtcloud-pay-recharges|POST|/qtcloud-pay/accounts/{account_id}/recharges|/accounts/{account_id}/recharges|$PAY_FC"
   "qtcloud-pay-orders|POST|/qtcloud-pay/orders|/orders|$PAY_FC"
@@ -278,6 +307,12 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
   P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"JWT Bearer"}]'
   P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"}]'
   P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"}]'
+  if [[ "$reqpath" == /qtcloud/* ]]; then
+    # qtcloud provider 需要透传租户、乐观锁与查询参数（传统网关默认丢弃未定义参数）
+    P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"JWT Bearer"},{"ApiParameterName":"X-Qtcloud-Tenant","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"tenant"},{"ApiParameterName":"If-Match","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"etag"},{"ApiParameterName":"surface","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"surface"},{"ApiParameterName":"withCounts","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"withCounts"},{"ApiParameterName":"force","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"force"},{"ApiParameterName":"prefix","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"prefix"},{"ApiParameterName":"limit","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"limit"},{"ApiParameterName":"cursor","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"cursor"},{"ApiParameterName":"raw","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"raw"}]'
+    P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"X-Qtcloud-Tenant","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"X-Qtcloud-Tenant"},{"ServiceParameterName":"If-Match","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"If-Match"},{"ServiceParameterName":"surface","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"surface"},{"ServiceParameterName":"withCounts","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"withCounts"},{"ServiceParameterName":"force","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"force"},{"ServiceParameterName":"prefix","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"prefix"},{"ServiceParameterName":"limit","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"limit"},{"ServiceParameterName":"cursor","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"cursor"},{"ServiceParameterName":"raw","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"raw"}]'
+    P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"X-Qtcloud-Tenant","RequestParameterName":"X-Qtcloud-Tenant"},{"ServiceParameterName":"If-Match","RequestParameterName":"If-Match"},{"ServiceParameterName":"surface","RequestParameterName":"surface"},{"ServiceParameterName":"withCounts","RequestParameterName":"withCounts"},{"ServiceParameterName":"force","RequestParameterName":"force"},{"ServiceParameterName":"prefix","RequestParameterName":"prefix"},{"ServiceParameterName":"limit","RequestParameterName":"limit"},{"ServiceParameterName":"cursor","RequestParameterName":"cursor"},{"ServiceParameterName":"raw","RequestParameterName":"raw"}]'
+  fi
   RESULT_TYPE="JSON"
   if [[ "$reqpath" == /qtcloud-human/api/v1/recruitment/resume-view/* ]]; then
     RESULT_TYPE="BINARY"
