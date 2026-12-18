@@ -43,3 +43,16 @@ output "resource_group_id" {
   description = "quanttide 资源组 ID（应用资源归入同一组）"
   value       = local.resource_group_id
 }
+
+output "nas_file_system_id" {
+  description = "系统级 NAS 文件系统 ID"
+  value       = alicloud_nas_file_system.this.id
+}
+
+output "nas_mount_target_domains" {
+  description = "系统级 NAS 挂载点域名（k / h 两可用区，FC 挂载用）"
+  value = {
+    k = alicloud_nas_mount_target.this_k.mount_target_domain
+    h = alicloud_nas_mount_target.this_h.mount_target_domain
+  }
+}

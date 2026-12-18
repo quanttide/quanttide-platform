@@ -9,6 +9,7 @@
 | `providers.tf` / `versions.tf` | provider 与远程状态 |
 | `network.tf` | VPC / 交换机 / 安全组 |
 | `rds.tf` | 共享 RDS 实例 |
+| `nas.tf` | 共享 NAS 文件系统 / 访问组 / 挂载点 |
 | `resource-group.tf` | quanttide 资源组 |
 | `outputs.tf` | 供应用仓库引用的输出 |
 

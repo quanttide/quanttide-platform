@@ -4,6 +4,7 @@ quanttide 体系**系统级共享基础设施**的 Terraform 代码（阿里云�
 
 - 网络：VPC / 交换机（cn-hangzhou-k）/ 安全组
 - 数据库：RDS PostgreSQL Serverless（PG 18，共享实例，各应用自建库）
+- 文件存储：NAS 通用型-性能型 NFS（一环境一个文件系统，k/h 两可用区挂载点）
 - 资源组：`quanttide`
 - 命名：`quanttide-<env>`（命名规则见 quanttide-pay 的 docs/dev-guide/iac.md）
 
@@ -37,3 +38,5 @@ terraform apply -var-file=terraform.tfvars
 - **PayType**：Serverless 实例 `instance_charge_type` 必须为 `Serverless`，否则报 `InvalidSaleComponentFault`
 - **SLR**：`ServiceLinkedRole.NotExist` 需两个角色都存在，错误信息不指向第二个
 - **版本**：官方文档称 Serverless 暂不支持 PG 18（已过时）；大版本升级预检查确认 17→18 合法，实例可直接建 18
+- **NAS 访问组 description**：ModifyAccessGroup 对含全角括号/混合字符的描述报 `IllegalCharacters`（建组本身成功，报错导致 provider 判失败、资源不入 state，需 `terraform import` 收编）；访问组不带 description，命名与语义由文件系统 description 承担
+- **provider 1.286 已移除 `alicloud_api_gateway_domain`**：api-gateway.tf 加载即报 Invalid resource type，挡住 plan/apply/import——临时挪开该文件再操作，域名绑定待收敛到 scripts/api-gateway
