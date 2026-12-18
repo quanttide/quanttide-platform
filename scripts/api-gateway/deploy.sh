@@ -150,16 +150,18 @@ APIS=(
   "qtcloud-app-put|PUT|/qtcloud/apps/{app}|/apps/{app}|$QTCLOUD_FC"
   "qtcloud-app-surface-put|PUT|/qtcloud/apps/{app}/surfaces/{surface}|/apps/{app}/surfaces/{surface}|$QTCLOUD_FC"
   "qtcloud-app-surface-delete|DELETE|/qtcloud/apps/{app}/surfaces/{surface}|/apps/{app}/surfaces/{surface}|$QTCLOUD_FC"
-  # qtcloud-work provider：工作区与子资源列表
+  # qtcloud-work provider：工作区、类别与产物（无工作台层级）
   "qtcloud-work-healthz|GET|/qtcloud-work/healthz|/healthz|$QTCLOUD_WORK_FC"
-  "qtcloud-work-workspaces|GET|/qtcloud-work/workbenches/{workbench}/workspaces|/workbenches/{workbench}/workspaces|$QTCLOUD_WORK_FC"
-  "qtcloud-work-workspaces-post|POST|/qtcloud-work/workbenches/{workbench}/workspaces|/workbenches/{workbench}/workspaces|$QTCLOUD_WORK_FC"
-  "qtcloud-work-workspace|GET|/qtcloud-work/workbenches/{workbench}/workspaces/{workspace}|/workbenches/{workbench}/workspaces/{workspace}|$QTCLOUD_WORK_FC"
-  "qtcloud-work-workspace-patch|PATCH|/qtcloud-work/workbenches/{workbench}/workspaces/{workspace}|/workbenches/{workbench}/workspaces/{workspace}|$QTCLOUD_WORK_FC"
-  "qtcloud-work-materials|GET|/qtcloud-work/workbenches/{workbench}/workspaces/{workspace}/materials|/workbenches/{workbench}/workspaces/{workspace}/materials|$QTCLOUD_WORK_FC"
-  "qtcloud-work-workflows|GET|/qtcloud-work/workbenches/{workbench}/workspaces/{workspace}/workflows|/workbenches/{workbench}/workspaces/{workspace}/workflows|$QTCLOUD_WORK_FC"
-  "qtcloud-work-worktasks|GET|/qtcloud-work/workbenches/{workbench}/workspaces/{workspace}/worktasks|/workbenches/{workbench}/workspaces/{workspace}/worktasks|$QTCLOUD_WORK_FC"
-  "qtcloud-work-artifacts|GET|/qtcloud-work/workbenches/{workbench}/workspaces/{workspace}/artifacts|/workbenches/{workbench}/workspaces/{workspace}/artifacts|$QTCLOUD_WORK_FC"
+  "qtcloud-work-workspaces|GET|/qtcloud-work/workspaces|/workspaces|$QTCLOUD_WORK_FC"
+  "qtcloud-work-workspaces-post|POST|/qtcloud-work/workspaces|/workspaces|$QTCLOUD_WORK_FC"
+  "qtcloud-work-workspace|GET|/qtcloud-work/workspaces/{workspace}|/workspaces/{workspace}|$QTCLOUD_WORK_FC"
+  "qtcloud-work-workspace-patch|PATCH|/qtcloud-work/workspaces/{workspace}|/workspaces/{workspace}|$QTCLOUD_WORK_FC"
+  "qtcloud-work-workspace-delete|DELETE|/qtcloud-work/workspaces/{workspace}|/workspaces/{workspace}|$QTCLOUD_WORK_FC"
+  "qtcloud-work-categories|GET|/qtcloud-work/workspaces/{workspace}/categories|/workspaces/{workspace}/categories|$QTCLOUD_WORK_FC"
+  "qtcloud-work-artifacts|GET|/qtcloud-work/workspaces/{workspace}/categories/{category}/artifacts|/workspaces/{workspace}/categories/{category}/artifacts|$QTCLOUD_WORK_FC"
+  "qtcloud-work-artifact|GET|/qtcloud-work/workspaces/{workspace}/categories/{category}/artifacts/{artifact}|/workspaces/{workspace}/categories/{category}/artifacts/{artifact}|$QTCLOUD_WORK_FC"
+  "qtcloud-work-artifact-put|PUT|/qtcloud-work/workspaces/{workspace}/categories/{category}/artifacts/{artifact}|/workspaces/{workspace}/categories/{category}/artifacts/{artifact}|$QTCLOUD_WORK_FC"
+  "qtcloud-work-artifact-delete|DELETE|/qtcloud-work/workspaces/{workspace}/categories/{category}/artifacts/{artifact}|/workspaces/{workspace}/categories/{category}/artifacts/{artifact}|$QTCLOUD_WORK_FC"
   "qtcloud-pay-accounts|POST|/qtcloud-pay/accounts|/accounts|$PAY_FC"
   "qtcloud-pay-recharges|POST|/qtcloud-pay/accounts/{account_id}/recharges|/accounts/{account_id}/recharges|$PAY_FC"
   "qtcloud-pay-orders|POST|/qtcloud-pay/orders|/orders|$PAY_FC"
@@ -357,9 +359,10 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
     P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"X-Qtcloud-Tenant","RequestParameterName":"X-Qtcloud-Tenant"},{"ServiceParameterName":"If-Match","RequestParameterName":"If-Match"},{"ServiceParameterName":"surface","RequestParameterName":"surface"},{"ServiceParameterName":"withCounts","RequestParameterName":"withCounts"},{"ServiceParameterName":"force","RequestParameterName":"force"},{"ServiceParameterName":"prefix","RequestParameterName":"prefix"},{"ServiceParameterName":"limit","RequestParameterName":"limit"},{"ServiceParameterName":"cursor","RequestParameterName":"cursor"},{"ServiceParameterName":"raw","RequestParameterName":"raw"},{"ServiceParameterName":"path","RequestParameterName":"path"},{"ServiceParameterName":"project","RequestParameterName":"project"}]'
   fi
   if [[ "$reqpath" == /qtcloud-work/* ]]; then
-    P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"Bearer"},{"ApiParameterName":"limit","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"limit"},{"ApiParameterName":"cursor","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"cursor"}]'
-    P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"limit","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"limit"},{"ServiceParameterName":"cursor","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"cursor"}]'
-    P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"limit","RequestParameterName":"limit"},{"ServiceParameterName":"cursor","RequestParameterName":"cursor"}]'
+    # qtcloud-work 工作区接口：透传共享令牌、乐观锁与 Authorization
+    P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"Bearer"},{"ApiParameterName":"X-Qtcloud-Work-Token","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"work token"},{"ApiParameterName":"If-Match","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"etag"}]'
+    P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"X-Qtcloud-Work-Token","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"X-Qtcloud-Work-Token"},{"ServiceParameterName":"If-Match","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"If-Match"}]'
+    P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"X-Qtcloud-Work-Token","RequestParameterName":"X-Qtcloud-Work-Token"},{"ServiceParameterName":"If-Match","RequestParameterName":"If-Match"}]'
   fi
   if [[ "$reqpath" == "/qtcloud-auth/oauth/authorize" ]]; then
     # OIDC 授权端点：浏览器会话/CSRF Cookie 必须透传；GET 的授权参数在 query（传统网关默认丢弃未定义参数）
@@ -448,6 +451,9 @@ STALE_APIS=(
   "qtcloud-agent-files"
   "qtcloud-agent-file-put"
   "qtcloud-agent-file-delete"
+  "qtcloud-work-materials"
+  "qtcloud-work-workflows"
+  "qtcloud-work-worktasks"
 )
 for name in "${STALE_APIS[@]}"; do
   API_ID=$(aliyun_retry aliyun cloudapi DescribeApis --GroupId "$GROUP_ID" --ApiName "$name" --PageNumber 1 --PageSize 100 |
