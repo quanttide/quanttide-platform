@@ -33,6 +33,7 @@ DRAMA_FC="http://qtcloudprovider-zwmhypnwow.cn-hangzhou.fcapp.run"
 CREATE_FC="https://qtcloudate-prod-lsqdrnspqh.cn-hangzhou.fcapp.run"
 QTCLASS_FC="http://qtclass-prod-gfsxhjdbjt.cn-hangzhou.fcapp.run"
 QTDATA_FC="http://qtdata-prod-qrjvmoikjm.cn-hangzhou.fcapp.run"
+LEARN_FC="https://qtcloudarn-prod-eqphqlhpoh.cn-hangzhou.fcapp.run"
 QTRECURIT_FC="https://qtrecurit-prod-caclwiwhtv.cn-hangzhou.fcapp.run"
 QTCLOUD_FC="https://qtcloud-prod-assxhjdbjh.cn-hangzhou.fcapp.run"
 QTCLOUD_WORK_FC="https://qtcloudork-prod-gnuqewuinh.cn-hangzhou.fcapp.run"
@@ -214,6 +215,16 @@ APIS=(
   "qtcloud-delib-topic-debate|POST|/qtcloud-delib/topics/{id}/debate|/topics/{id}/debate|$DELIB_FC"
   "qtcloud-delib-topic-vote|POST|/qtcloud-delib/topics/{id}/vote|/topics/{id}/vote|$DELIB_FC"
   "qtcloud-delib-topic-close|POST|/qtcloud-delib/topics/{id}/close|/topics/{id}/close|$DELIB_FC"
+  # qtcloud-learn：班级、报名与学生作品。读公开；写由 provider 校身份云，网关只透传 Authorization 与 class_id
+  "qtcloud-learn-healthz|GET|/qtcloud-learn/healthz|/healthz|$LEARN_FC"
+  "qtcloud-learn-classes|GET|/qtcloud-learn/classes|/classes|$LEARN_FC"
+  "qtcloud-learn-classes-post|POST|/qtcloud-learn/classes|/classes|$LEARN_FC"
+  "qtcloud-learn-class|GET|/qtcloud-learn/classes/{id}|/classes/{id}|$LEARN_FC"
+  "qtcloud-learn-class-put|PUT|/qtcloud-learn/classes/{id}|/classes/{id}|$LEARN_FC"
+  "qtcloud-learn-class-delete|DELETE|/qtcloud-learn/classes/{id}|/classes/{id}|$LEARN_FC"
+  "qtcloud-learn-class-enroll|POST|/qtcloud-learn/classes/{id}/enrollments|/classes/{id}/enrollments|$LEARN_FC"
+  "qtcloud-learn-enrollments|GET|/qtcloud-learn/enrollments|/enrollments|$LEARN_FC"
+  "qtcloud-learn-artifacts|GET|/qtcloud-learn/artifacts|/artifacts|$LEARN_FC"
   # qtclass：内容与身份（仓内自持内容 + /me 转发 qtcloud-auth）
   "qtclass-healthz|GET|/qtclass/healthz|/healthz|$QTCLASS_FC"
   "qtclass-courses|GET|/qtclass/courses|/courses|$QTCLASS_FC"
@@ -357,6 +368,12 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
     P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"JWT Bearer"},{"ApiParameterName":"X-Qtcloud-Tenant","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"tenant"},{"ApiParameterName":"If-Match","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"etag"},{"ApiParameterName":"surface","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"surface"},{"ApiParameterName":"withCounts","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"withCounts"},{"ApiParameterName":"force","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"force"},{"ApiParameterName":"prefix","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"prefix"},{"ApiParameterName":"limit","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"limit"},{"ApiParameterName":"cursor","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"cursor"},{"ApiParameterName":"raw","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"raw"},{"ApiParameterName":"path","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"agent workspace path"},{"ApiParameterName":"project","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"project"}]'
     P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"X-Qtcloud-Tenant","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"X-Qtcloud-Tenant"},{"ServiceParameterName":"If-Match","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"If-Match"},{"ServiceParameterName":"surface","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"surface"},{"ServiceParameterName":"withCounts","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"withCounts"},{"ServiceParameterName":"force","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"force"},{"ServiceParameterName":"prefix","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"prefix"},{"ServiceParameterName":"limit","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"limit"},{"ServiceParameterName":"cursor","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"cursor"},{"ServiceParameterName":"raw","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"raw"},{"ServiceParameterName":"path","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"path"},{"ServiceParameterName":"project","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"project"}]'
     P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"X-Qtcloud-Tenant","RequestParameterName":"X-Qtcloud-Tenant"},{"ServiceParameterName":"If-Match","RequestParameterName":"If-Match"},{"ServiceParameterName":"surface","RequestParameterName":"surface"},{"ServiceParameterName":"withCounts","RequestParameterName":"withCounts"},{"ServiceParameterName":"force","RequestParameterName":"force"},{"ServiceParameterName":"prefix","RequestParameterName":"prefix"},{"ServiceParameterName":"limit","RequestParameterName":"limit"},{"ServiceParameterName":"cursor","RequestParameterName":"cursor"},{"ServiceParameterName":"raw","RequestParameterName":"raw"},{"ServiceParameterName":"path","RequestParameterName":"path"},{"ServiceParameterName":"project","RequestParameterName":"project"}]'
+  fi
+  if [[ "$reqpath" == /qtcloud-learn/* ]]; then
+    # 学习云报名接口：透传 Authorization 与 class_id 查询参数
+    P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"JWT Bearer"},{"ApiParameterName":"class_id","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"class_id"}]'
+    P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"class_id","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"class_id"}]'
+    P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"class_id","RequestParameterName":"class_id"}]'
   fi
   if [[ "$reqpath" == /qtcloud-work/* ]]; then
     # qtcloud-work 工作区接口：透传共享令牌、乐观锁与 Authorization
