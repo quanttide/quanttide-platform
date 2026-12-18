@@ -1,5 +1,6 @@
 ## [Unreleased]
 
+- API 网关清单补齐 qtcloud-auth OIDC 路由：发现文档、JWKS、`GET/POST /oauth/authorize`（透传 `Cookie` 与授权查询参数）、`GET/POST /admin/clients`、`DELETE /admin/clients/{id}`
 - qtclass provider 新增能力接入系统级 API 网关：`api.quanttide.com/qtclass` 下补 `GET /tasks` 与众包任务、`PUT /admin/cohorts/{id}` 与班级写回，回源 `qtclass-prod` FC
 - qtrecurit provider 接入系统级 API 网关：`api.quanttide.com/qtrecurit` 下挂 healthz、policies、criteria、assessments、candidates、me 十三条路由，回源 FC；旧 `/api/v1` 路径下线
 - 移除 `apps/qtgrowth`、`apps/qtstrategy`：仓库归档至 quanttide-archive，其 site 改组为 `qtcloud-growth` / `qtcloud-strategy` 的 `src/lite`；README 清单同步
