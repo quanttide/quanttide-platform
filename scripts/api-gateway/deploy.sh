@@ -143,7 +143,6 @@ APIS=(
   "qtcloud-chat-messages-post|POST|/qtcloud/chat/{conversationId}/messages|/chat/{conversationId}/messages|$QTCLOUD_FC"
   "qtcloud-chat-workspace-changes|GET|/qtcloud/chat/{conversationId}/workspace/changes|/chat/{conversationId}/workspace/changes|$QTCLOUD_FC"
   "qtcloud-chat-workspace-apply|POST|/qtcloud/chat/{conversationId}/workspace/apply|/chat/{conversationId}/workspace/apply|$QTCLOUD_FC"
-  "qtcloud-gitea-health|GET|/qtcloud/gitea/health|/gitea/health|$QTCLOUD_FC"
   "qtcloud-pay-accounts|POST|/qtcloud-pay/accounts|/accounts|$PAY_FC"
   "qtcloud-pay-recharges|POST|/qtcloud-pay/accounts/{account_id}/recharges|/accounts/{account_id}/recharges|$PAY_FC"
   "qtcloud-pay-orders|POST|/qtcloud-pay/orders|/orders|$PAY_FC"
@@ -413,6 +412,7 @@ done
 
 # 已下线 API 清理：从清单移除的旧路由按名幂等删除，避免网关残留
 STALE_APIS=(
+  "qtcloud-gitea-health"
   "qtrecurit-assessments"
   "qtrecurit-assessment"
   "qtrecurit-candidate-query-token"
