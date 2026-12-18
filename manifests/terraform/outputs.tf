@@ -9,6 +9,16 @@ output "vswitch_id" {
   value       = alicloud_vswitch.this.id
 }
 
+output "vswitch_id_h" {
+  description = "系统级交换机 ID（cn-hangzhou-h，PrivateLink 终端节点用）"
+  value       = alicloud_vswitch.this_h.id
+}
+
+output "vpc_cidr" {
+  description = "系统级 VPC 网段"
+  value       = var.vpc_cidr
+}
+
 output "security_group_id" {
   description = "系统级安全组 ID（应用 FC 挂载用）"
   value       = alicloud_security_group.this.id

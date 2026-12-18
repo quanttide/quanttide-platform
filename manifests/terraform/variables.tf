@@ -22,6 +22,12 @@ variable "vswitch_cidr" {
   default     = "10.0.1.0/24"
 }
 
+variable "vswitch_h_cidr" {
+  description = "可用区 h 交换机网段（PrivateLink 终端节点等使用）"
+  type        = string
+  default     = "10.0.2.0/24"
+}
+
 variable "db_engine_version" {
   description = "RDS PostgreSQL 版本（Serverless 支持 18.0，官方文档过时；预检查已确认 17→18 合法）"
   type        = string
