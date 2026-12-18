@@ -224,9 +224,17 @@ APIS=(
   "qtcloud-learn-class-delete|DELETE|/qtcloud-learn/classes/{id}|/classes/{id}|$LEARN_FC"
   "qtcloud-learn-class-enroll|POST|/qtcloud-learn/classes/{id}/enrollments|/classes/{id}/enrollments|$LEARN_FC"
   "qtcloud-learn-learners-list|GET|/qtcloud-learn/learners|/learners|$LEARN_FC"
+  "qtcloud-learn-learners-post|POST|/qtcloud-learn/learners|/learners|$LEARN_FC"
+  "qtcloud-learn-learner-get|GET|/qtcloud-learn/learners/{id}|/learners/{id}|$LEARN_FC"
+  "qtcloud-learn-learner-put|PUT|/qtcloud-learn/learners/{id}|/learners/{id}|$LEARN_FC"
+  "qtcloud-learn-learner-delete|DELETE|/qtcloud-learn/learners/{id}|/learners/{id}|$LEARN_FC"
   "qtcloud-learn-enrollments|GET|/qtcloud-learn/enrollments|/enrollments|$LEARN_FC"
   "qtcloud-learn-admin-enrollments|POST|/qtcloud-learn/admin/enrollments|/admin/enrollments|$LEARN_FC"
   "qtcloud-learn-artifacts|GET|/qtcloud-learn/artifacts|/artifacts|$LEARN_FC"
+  "qtcloud-learn-artifacts-post|POST|/qtcloud-learn/artifacts|/artifacts|$LEARN_FC"
+  "qtcloud-learn-artifact-get|GET|/qtcloud-learn/artifacts/{id}|/artifacts/{id}|$LEARN_FC"
+  "qtcloud-learn-artifact-put|PUT|/qtcloud-learn/artifacts/{id}|/artifacts/{id}|$LEARN_FC"
+  "qtcloud-learn-artifact-delete|DELETE|/qtcloud-learn/artifacts/{id}|/artifacts/{id}|$LEARN_FC"
   # qtclass：内容与身份（仓内自持内容 + /me 转发 qtcloud-auth）
   "qtclass-healthz|GET|/qtclass/healthz|/healthz|$QTCLASS_FC"
   "qtclass-courses|GET|/qtclass/courses|/courses|$QTCLASS_FC"
@@ -373,9 +381,9 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
   fi
   if [[ "$reqpath" == /qtcloud-learn/* ]]; then
     # 学习云报名接口：透传 Authorization 与 class_id 查询参数
-    P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"JWT Bearer"},{"ApiParameterName":"class_id","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"class_id"}]'
-    P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"class_id","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"class_id"}]'
-    P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"class_id","RequestParameterName":"class_id"}]'
+    P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"JWT Bearer"},{"ApiParameterName":"class_id","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"class_id"},{"ApiParameterName":"learner_id","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"learner_id"},{"ApiParameterName":"class_name","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"class_name"}]' 
+    P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"class_id","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"class_id"},{"ServiceParameterName":"learner_id","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"learner_id"},{"ServiceParameterName":"class_name","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"class_name"}]' 
+    P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"class_id","RequestParameterName":"class_id"},{"ServiceParameterName":"learner_id","RequestParameterName":"learner_id"},{"ServiceParameterName":"class_name","RequestParameterName":"class_name"}]' 
   fi
   if [[ "$reqpath" == /qtcloud-work/* ]]; then
     # qtcloud-work 工作区接口：透传共享令牌、乐观锁与 Authorization
