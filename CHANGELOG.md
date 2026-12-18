@@ -1,5 +1,6 @@
 ## [Unreleased]
 
+- qtclass provider 新增能力接入系统级 API 网关：`api.quanttide.com/qtclass` 下补 `GET /tasks` 与众包任务、`PUT /admin/cohorts/{id}` 与班级写回，回源 `qtclass-prod` FC
 - qtrecurit provider 接入系统级 API 网关：`api.quanttide.com/qtrecurit` 下挂 healthz、policies、criteria、assessments、candidates、me 十三条路由，回源 FC；旧 `/api/v1` 路径下线
 - 移除 `apps/qtgrowth`、`apps/qtstrategy`：仓库归档至 quanttide-archive，其 site 改组为 `qtcloud-growth` / `qtcloud-strategy` 的 `src/lite`；README 清单同步
 - 移除 `apps/qtgame-2048`、`apps/qtgame-tycoon`、`apps/qtgame-war`：它们不是平台，不该挂在平台范畴仓（归 `domains/quanttide-game` 的 apps 即可）；README 清单同步

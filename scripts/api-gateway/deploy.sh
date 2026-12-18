@@ -182,6 +182,7 @@ APIS=(
   "qtclass-healthz|GET|/qtclass/healthz|/healthz|$QTCLASS_FC"
   "qtclass-courses|GET|/qtclass/courses|/courses|$QTCLASS_FC"
   "qtclass-cohorts|GET|/qtclass/cohorts|/cohorts|$QTCLASS_FC"
+  "qtclass-tasks|GET|/qtclass/tasks|/tasks|$QTCLASS_FC"
   "qtclass-content|GET|/qtclass/content|/content|$QTCLASS_FC"
   "qtclass-me|GET|/qtclass/me|/me|$QTCLASS_FC"
   # 报名：POST 写一条记录、GET 取自己的名单。身份仍由 provider 转 qtcloud-auth 核对，
@@ -190,6 +191,8 @@ APIS=(
   "qtclass-enrollments|GET|/qtclass/enrollments|/enrollments|$QTCLASS_FC"
   # 后台报名视图：管理员角色由 provider 拿身份云 userinfo 的 role 判定，网关只转发
   "qtclass-admin-enrollments|GET|/qtclass/admin/enrollments|/admin/enrollments|$QTCLASS_FC"
+  # 班级写回：管理员角色与三态迁移守卫在 provider，网关只透传 Authorization
+  "qtclass-admin-cohort-put|PUT|/qtclass/admin/cohorts/{id}|/admin/cohorts/{id}|$QTCLASS_FC"
   # qtdata：健康检查、内容下发与配方维护。写入由 provider 做身份云鉴权，网关只透传 Authorization；
   # 领域 CRUD（/datasets、/projects、/tasks）仍不挂网关。健康检查后端随 provider 统一为 /healthz。
   "qtdata-healthz|GET|/qtdata/healthz|/healthz|$QTDATA_FC"
