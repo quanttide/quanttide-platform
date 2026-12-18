@@ -223,7 +223,9 @@ APIS=(
   "qtcloud-learn-class-put|PUT|/qtcloud-learn/classes/{id}|/classes/{id}|$LEARN_FC"
   "qtcloud-learn-class-delete|DELETE|/qtcloud-learn/classes/{id}|/classes/{id}|$LEARN_FC"
   "qtcloud-learn-class-enroll|POST|/qtcloud-learn/classes/{id}/enrollments|/classes/{id}/enrollments|$LEARN_FC"
+  "qtcloud-learn-learners|GET|/qtcloud-learn/learners|/learners|$LEARN_FC"
   "qtcloud-learn-enrollments|GET|/qtcloud-learn/enrollments|/enrollments|$LEARN_FC"
+  "qtcloud-learn-admin-enrollments|POST|/qtcloud-learn/admin/enrollments|/admin/enrollments|$LEARN_FC"
   "qtcloud-learn-artifacts|GET|/qtcloud-learn/artifacts|/artifacts|$LEARN_FC"
   # qtclass：内容与身份（仓内自持内容 + /me 转发 qtcloud-auth）
   "qtclass-healthz|GET|/qtclass/healthz|/healthz|$QTCLASS_FC"
