@@ -60,7 +60,7 @@ quanttide-platform/
 | qtcloud-security | 安全云 | — |
 | qtcloud-support | 示例文档 | — |
 | qtcloud-think | 知识收集 | cli/v0.1.0-alpha.1 |
-| qtcloud-work | 知识工作云 | — |
+| qtcloud-work | 办公云 | — |
 | qtcloud-write | 写作辅助 | studio/v0.1.0-alpha.5 |
 | qtcode | 代码中心 | — |
 | qtconsult | 咨询 | studio/v0.3.0 |
