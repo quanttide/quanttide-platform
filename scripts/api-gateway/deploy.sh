@@ -37,6 +37,7 @@ LEARN_FC="https://qtcloudarn-prod-eqphqlhpoh.cn-hangzhou.fcapp.run"
 QTRECURIT_FC="https://qtrecurit-prod-caclwiwhtv.cn-hangzhou.fcapp.run"
 QTCLOUD_FC="https://qtcloud-prod-assxhjdbjh.cn-hangzhou.fcapp.run"
 QTCLOUD_WORK_FC="https://qtcloudork-prod-gnuqewuinh.cn-hangzhou.fcapp.run"
+QTCLOUD_CODE_FC="https://qtcloudode-prod-gnueeosinh.cn-hangzhou.fcapp.run"
 HUMAN_GATEWAY_SHARED_SECRET="${QTCLOUD_HUMAN_GATEWAY_SHARED_SECRET:-}"
 
 # retry：aliyun CLI 偶发 DNS 超时（本地网络），重试 8 次
@@ -152,6 +153,28 @@ APIS=(
   "qtcloud-work-chat-messages-post|POST|/qtcloud-work/chat/{conversationId}/messages|/chat/{conversationId}/messages|$QTCLOUD_WORK_FC"
   "qtcloud-work-chat-workspace-changes|GET|/qtcloud-work/chat/{conversationId}/workspace/changes|/chat/{conversationId}/workspace/changes|$QTCLOUD_WORK_FC"
   "qtcloud-work-chat-workspace-apply|POST|/qtcloud-work/chat/{conversationId}/workspace/apply|/chat/{conversationId}/workspace/apply|$QTCLOUD_WORK_FC"
+  # qtcloud-code provider：代码库、交付物、文件与代码对话
+  "qtcloud-code-healthz|GET|/qtcloud-code/healthz|/healthz|$QTCLOUD_CODE_FC"
+  "qtcloud-code-metadata|GET|/qtcloud-code/metadata|/metadata|$QTCLOUD_CODE_FC"
+  "qtcloud-code-codebases|GET|/qtcloud-code/codebases|/codebases|$QTCLOUD_CODE_FC"
+  "qtcloud-code-codebases-post|POST|/qtcloud-code/codebases|/codebases|$QTCLOUD_CODE_FC"
+  "qtcloud-code-codebase|GET|/qtcloud-code/codebases/{codebase}|/codebases/{codebase}|$QTCLOUD_CODE_FC"
+  "qtcloud-code-codebase-patch|PATCH|/qtcloud-code/codebases/{codebase}|/codebases/{codebase}|$QTCLOUD_CODE_FC"
+  "qtcloud-code-codebase-delete|DELETE|/qtcloud-code/codebases/{codebase}|/codebases/{codebase}|$QTCLOUD_CODE_FC"
+  "qtcloud-code-deliverables|GET|/qtcloud-code/codebases/{codebase}/deliverables|/codebases/{codebase}/deliverables|$QTCLOUD_CODE_FC"
+  "qtcloud-code-deliverables-post|POST|/qtcloud-code/codebases/{codebase}/deliverables|/codebases/{codebase}/deliverables|$QTCLOUD_CODE_FC"
+  "qtcloud-code-deliverable|GET|/qtcloud-code/codebases/{codebase}/deliverables/{deliverable}|/codebases/{codebase}/deliverables/{deliverable}|$QTCLOUD_CODE_FC"
+  "qtcloud-code-deliverable-patch|PATCH|/qtcloud-code/codebases/{codebase}/deliverables/{deliverable}|/codebases/{codebase}/deliverables/{deliverable}|$QTCLOUD_CODE_FC"
+  "qtcloud-code-deliverable-delete|DELETE|/qtcloud-code/codebases/{codebase}/deliverables/{deliverable}|/codebases/{codebase}/deliverables/{deliverable}|$QTCLOUD_CODE_FC"
+  "qtcloud-code-deliverable-submit|POST|/qtcloud-code/codebases/{codebase}/deliverables/{deliverable}/submit|/codebases/{codebase}/deliverables/{deliverable}/submit|$QTCLOUD_CODE_FC"
+  "qtcloud-code-files|GET|/qtcloud-code/codebases/{codebase}/deliverables/{deliverable}/files|/codebases/{codebase}/deliverables/{deliverable}/files|$QTCLOUD_CODE_FC"
+  "qtcloud-code-file|GET|/qtcloud-code/codebases/{codebase}/deliverables/{deliverable}/files/{path}|/codebases/{codebase}/deliverables/{deliverable}/files/{path}|$QTCLOUD_CODE_FC"
+  "qtcloud-code-file-put|PUT|/qtcloud-code/codebases/{codebase}/deliverables/{deliverable}/files/{path}|/codebases/{codebase}/deliverables/{deliverable}/files/{path}|$QTCLOUD_CODE_FC"
+  "qtcloud-code-file-delete|DELETE|/qtcloud-code/codebases/{codebase}/deliverables/{deliverable}/files/{path}|/codebases/{codebase}/deliverables/{deliverable}/files/{path}|$QTCLOUD_CODE_FC"
+  "qtcloud-code-assistant-messages|POST|/qtcloud-code/assistant/sessions/{sessionId}/messages|/assistant/sessions/{sessionId}/messages|$QTCLOUD_CODE_FC"
+  "qtcloud-code-assistant-session-delete|DELETE|/qtcloud-code/assistant/sessions/{sessionId}|/assistant/sessions/{sessionId}|$QTCLOUD_CODE_FC"
+  "qtcloud-code-assistant-deliverable-changes|GET|/qtcloud-code/assistant/sessions/{sessionId}/deliverable/changes|/assistant/sessions/{sessionId}/deliverable/changes|$QTCLOUD_CODE_FC"
+  "qtcloud-code-assistant-deliverable-apply|POST|/qtcloud-code/assistant/sessions/{sessionId}/deliverable/apply|/assistant/sessions/{sessionId}/deliverable/apply|$QTCLOUD_CODE_FC"
   "qtcloud-pay-healthz|GET|/qtcloud-pay/healthz|/healthz|$PAY_FC"
   "qtcloud-pay-accounts|POST|/qtcloud-pay/accounts|/accounts|$PAY_FC"
   "qtcloud-pay-account-get|GET|/qtcloud-pay/accounts/{id}|/accounts/{id}|$PAY_FC"
@@ -406,6 +429,12 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
     P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"Bearer"},{"ApiParameterName":"X-Qtcloud-Work-Token","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"work token"},{"ApiParameterName":"If-Match","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"etag"},{"ApiParameterName":"workspace","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"workspace"}]'
     P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"X-Qtcloud-Work-Token","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"X-Qtcloud-Work-Token"},{"ServiceParameterName":"If-Match","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"If-Match"},{"ServiceParameterName":"workspace","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"workspace"}]'
     P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"X-Qtcloud-Work-Token","RequestParameterName":"X-Qtcloud-Work-Token"},{"ServiceParameterName":"If-Match","RequestParameterName":"If-Match"},{"ServiceParameterName":"workspace","RequestParameterName":"workspace"}]'
+  fi
+  if [[ "$reqpath" == /qtcloud-code/* ]]; then
+    # qtcloud-code 接口：透传共享令牌、乐观锁与查询参数（传统网关默认丢弃未定义参数）
+    P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"Bearer"},{"ApiParameterName":"X-Qtcloud-Code-Token","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"code token"},{"ApiParameterName":"If-Match","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"etag"},{"ApiParameterName":"codebase","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"codebase"},{"ApiParameterName":"deliverable","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"deliverable"}]'
+    P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"X-Qtcloud-Code-Token","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"X-Qtcloud-Code-Token"},{"ServiceParameterName":"If-Match","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"If-Match"},{"ServiceParameterName":"codebase","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"codebase"},{"ServiceParameterName":"deliverable","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"deliverable"}]'
+    P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"X-Qtcloud-Code-Token","RequestParameterName":"X-Qtcloud-Code-Token"},{"ServiceParameterName":"If-Match","RequestParameterName":"If-Match"},{"ServiceParameterName":"codebase","RequestParameterName":"codebase"},{"ServiceParameterName":"deliverable","RequestParameterName":"deliverable"}]'
   fi
   if [[ "$reqpath" == /qtcloud-auth/admin/* ]]; then
     # 运维管理端点：共享口令 X-Admin-Token 与管理员 JWT 二选一，网关两者都透传
