@@ -101,6 +101,10 @@ APIS=(
   "qtcloud-auth-clients|GET|/qtcloud-auth/admin/clients|/admin/clients|$AUTH_FC"
   "qtcloud-auth-clients-create|POST|/qtcloud-auth/admin/clients|/admin/clients|$AUTH_FC"
   "qtcloud-auth-client-delete|DELETE|/qtcloud-auth/admin/clients/{id}|/admin/clients/{id}|$AUTH_FC"
+  "qtcloud-auth-client-patch|PATCH|/qtcloud-auth/admin/clients/{id}|/admin/clients/{id}|$AUTH_FC"
+  "qtcloud-auth-client-rotate-secret|POST|/qtcloud-auth/admin/clients/{id}/rotate-secret|/admin/clients/{id}/rotate-secret|$AUTH_FC"
+  "qtcloud-auth-device-authorize|POST|/qtcloud-auth/oauth/device_authorization|/oauth/device_authorization|$AUTH_FC"
+  "qtcloud-auth-device-approve|POST|/qtcloud-auth/oauth/device/approve|/oauth/device/approve|$AUTH_FC"
   # qtcloud provider：产品入口、结构清单、租户、项目、类别、资源与项目凭据
   "qtcloud-healthz|GET|/qtcloud/healthz|/healthz|$QTCLOUD_FC"
   "qtcloud-metadata|GET|/qtcloud/metadata|/metadata|$QTCLOUD_FC"
@@ -140,9 +144,24 @@ APIS=(
   "qtcloud-work-assistant-workspace-changes|GET|/qtcloud-work/assistant/sessions/{sessionId}/workspace/changes|/assistant/sessions/{sessionId}/workspace/changes|$QTCLOUD_WORK_FC"
   "qtcloud-work-assistant-workspace-apply|POST|/qtcloud-work/assistant/sessions/{sessionId}/workspace/apply|/assistant/sessions/{sessionId}/workspace/apply|$QTCLOUD_WORK_FC"
   "qtcloud-pay-accounts|POST|/qtcloud-pay/accounts|/accounts|$PAY_FC"
+  "qtcloud-pay-account-get|GET|/qtcloud-pay/accounts/{id}|/accounts/{id}|$PAY_FC"
   "qtcloud-pay-recharges|POST|/qtcloud-pay/accounts/{account_id}/recharges|/accounts/{account_id}/recharges|$PAY_FC"
+  "qtcloud-pay-refunds|POST|/qtcloud-pay/accounts/{account_id}/refunds|/accounts/{account_id}/refunds|$PAY_FC"
+  "qtcloud-pay-account-transactions|GET|/qtcloud-pay/accounts/{id}/transactions|/accounts/{id}/transactions|$PAY_FC"
+  "qtcloud-pay-account-statement|GET|/qtcloud-pay/accounts/{id}/statement|/accounts/{id}/statement|$PAY_FC"
+  "qtcloud-pay-customer-account-get|GET|/qtcloud-pay/customers/{customer_id}/account|/customers/{customer_id}/account|$PAY_FC"
+  "qtcloud-pay-customer-account-ensure|POST|/qtcloud-pay/customers/{customer_id}/account|/customers/{customer_id}/account|$PAY_FC"
+  "qtcloud-pay-account-coupons|GET|/qtcloud-pay/accounts/{id}/coupons|/accounts/{id}/coupons|$PAY_FC"
+  "qtcloud-pay-account-coupons-issue|POST|/qtcloud-pay/accounts/{id}/coupons|/accounts/{id}/coupons|$PAY_FC"
+  "qtcloud-pay-account-vouchers|GET|/qtcloud-pay/accounts/{id}/vouchers|/accounts/{id}/vouchers|$PAY_FC"
+  "qtcloud-pay-account-vouchers-issue|POST|/qtcloud-pay/accounts/{id}/vouchers|/accounts/{id}/vouchers|$PAY_FC"
   "qtcloud-pay-orders|POST|/qtcloud-pay/orders|/orders|$PAY_FC"
+  "qtcloud-pay-order-get|GET|/qtcloud-pay/orders/{id}|/orders/{id}|$PAY_FC"
+  "qtcloud-pay-channel-pay|POST|/qtcloud-pay/pay|/pay|$PAY_FC"
+  "qtcloud-pay-channel-query|GET|/qtcloud-pay/query/{order_id}|/query/{order_id}|$PAY_FC"
+  "qtcloud-pay-channel-refund|POST|/qtcloud-pay/refund|/refund|$PAY_FC"
   "qtcloud-pay-health|GET|/qtcloud-pay/reconcile/consistency|/reconcile/consistency|$PAY_FC"
+  "qtcloud-pay-reconcile-bank|POST|/qtcloud-pay/reconcile/bank|/reconcile/bank|$PAY_FC"
   "qtcloud-delib-resolutions|GET|/qtcloud-delib/resolutions|/resolutions|$DELIB_FC"
   "qtcloud-delib-resolutions-post|POST|/qtcloud-delib/resolutions|/resolutions|$DELIB_FC"
   "qtcloud-delib-resolution-delete|DELETE|/qtcloud-delib/resolutions/{name}|/resolutions/{name}|$DELIB_FC"
@@ -226,6 +245,17 @@ APIS=(
   "qtclass-admin-enrollments|GET|/qtclass/admin/enrollments|/admin/enrollments|$QTCLASS_FC"
   # 班级写回：管理员角色与三态迁移守卫在 provider，网关只透传 Authorization
   "qtclass-admin-cohort-put|PUT|/qtclass/admin/cohorts/{id}|/admin/cohorts/{id}|$QTCLASS_FC"
+  # 支付代理：钱包、订单、支付与运营发券（身份与管理员角色由 provider 校验，网关只转发 Authorization）
+  "qtclass-wallet|GET|/qtclass/wallet|/wallet|$QTCLASS_FC"
+  "qtclass-wallet-transactions|GET|/qtclass/wallet/transactions|/wallet/transactions|$QTCLASS_FC"
+  "qtclass-wallet-coupons|GET|/qtclass/wallet/coupons|/wallet/coupons|$QTCLASS_FC"
+  "qtclass-wallet-vouchers|GET|/qtclass/wallet/vouchers|/wallet/vouchers|$QTCLASS_FC"
+  "qtclass-orders|POST|/qtclass/orders|/orders|$QTCLASS_FC"
+  "qtclass-order-get|GET|/qtclass/orders/{id}|/orders/{id}|$QTCLASS_FC"
+  "qtclass-pay|POST|/qtclass/pay|/pay|$QTCLASS_FC"
+  "qtclass-pay-query|GET|/qtclass/pay/query/{id}|/pay/query/{id}|$QTCLASS_FC"
+  "qtclass-admin-wallet-coupons|POST|/qtclass/admin/wallet/coupons|/admin/wallet/coupons|$QTCLASS_FC"
+  "qtclass-admin-wallet-vouchers|POST|/qtclass/admin/wallet/vouchers|/admin/wallet/vouchers|$QTCLASS_FC"
   # qtdata：健康检查、内容下发与配方维护。写入由 provider 做身份云鉴权，网关只透传 Authorization；
   # 领域 CRUD（/datasets、/projects、/tasks）仍不挂网关。健康检查后端随 provider 统一为 /healthz。
   "qtdata-healthz|GET|/qtdata/healthz|/healthz|$QTDATA_FC"
@@ -366,6 +396,18 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
     P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"Bearer"},{"ApiParameterName":"X-Qtcloud-Work-Token","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"work token"},{"ApiParameterName":"If-Match","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"etag"},{"ApiParameterName":"workspace","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"workspace"}]'
     P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"X-Qtcloud-Work-Token","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"X-Qtcloud-Work-Token"},{"ServiceParameterName":"If-Match","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"If-Match"},{"ServiceParameterName":"workspace","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"workspace"}]'
     P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"X-Qtcloud-Work-Token","RequestParameterName":"X-Qtcloud-Work-Token"},{"ServiceParameterName":"If-Match","RequestParameterName":"If-Match"},{"ServiceParameterName":"workspace","RequestParameterName":"workspace"}]'
+  fi
+  if [[ "$reqpath" == /qtcloud-auth/admin/* ]]; then
+    # 运维管理端点：共享口令 X-Admin-Token 与管理员 JWT 二选一，网关两者都透传
+    P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"JWT Bearer"},{"ApiParameterName":"X-Admin-Token","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"admin token"}]'
+    P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"X-Admin-Token","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"X-Admin-Token"}]'
+    P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"X-Admin-Token","RequestParameterName":"X-Admin-Token"}]'
+  fi
+  if [[ "$reqpath" == /qtcloud-pay/* || "$reqpath" == /qtclass/* ]]; then
+    # 支付与课堂支付代理：流水/列表接口的 limit 查询参数需要透传（传统网关默认丢弃未定义参数）
+    P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"JWT Bearer"},{"ApiParameterName":"limit","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"limit"}]'
+    P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"limit","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"limit"}]'
+    P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"limit","RequestParameterName":"limit"}]'
   fi
   if [[ "$reqpath" == "/qtcloud-auth/oauth/authorize" ]]; then
     # OIDC 授权端点：浏览器会话/CSRF Cookie 必须透传；GET 的授权参数在 query（传统网关默认丢弃未定义参数）
