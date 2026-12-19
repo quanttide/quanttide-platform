@@ -1,5 +1,6 @@
 ## [Unreleased]
 
+- 移除 `apps/qthealth`、`apps/qtdrama` 子模块（两仓移交 quanttide-archive 归档）：健康站 `health.quanttide.com`、`studio.health.quanttide.com` 与影视站 `drama.quanttide.com` 下线，域名/DNS/桶清除；SSL 续期域名清单同步去掉这两个 health 域名
 - API 网关补齐服务账号与支付接入路由：qtcloud-auth 客户端停用/轮换 secret 并与既有设备授权路由对齐；qtcloud-pay 钱包、账户、券、订单、支付与对账端点；qtclass 支付代理（钱包、订单、支付、运营发券）；管理员端点透传 `X-Admin-Token`，支付与课堂路由透传 `limit` 查询参数
 - API 网关 qtcloud provider 路由透传 `workspace` 查询参数：`/qtcloud/chat/{conversationId}/workspace/changes` 与 `/apply` 在网关不再丢参
 - API 网关清单补齐 qtcloud-auth OIDC 路由：发现文档、JWKS、`GET/POST /oauth/authorize`（透传 `Cookie` 与授权查询参数）、`GET/POST /admin/clients`、`DELETE /admin/clients/{id}`

@@ -174,9 +174,6 @@
 [submodule "apps/qtdocs"]
 	path = apps/qtdocs
 	url = https://github.com/quanttide/qtdocs
-[submodule "apps/qtdrama"]
-	path = apps/qtdrama
-	url = https://github.com/quanttide/qtdrama
 [submodule "apps/qtgame"]
 	path = apps/qtgame
 	url = https://github.com/quanttide/qtgame
@@ -189,9 +186,6 @@
 [submodule "apps/qtgame-weiqi"]
 	path = apps/qtgame-weiqi
 	url = https://github.com/quanttide/qtgame-weiqi
-[submodule "apps/qthealth"]
-	path = apps/qthealth
-	url = https://github.com/quanttide/qthealth
 [submodule "apps/qtstore"]
 	path = apps/qtstore
 	url = https://github.com/quanttide/qtstore

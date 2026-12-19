@@ -33,7 +33,6 @@ CDN_DOMAINS = [
     "asset.quanttide.com",
     "crowd.quanttide.com",
     "admin.quanttide.com",
-    "health.quanttide.com",
     "cloud.quanttide.com",
     "crowd.cloud.quanttide.com",
     "asset.cloud.quanttide.com",
@@ -44,7 +43,6 @@ CDN_DOMAINS = [
     "econ.cloud.quanttide.com",
     "agent.cloud.quanttide.com",
     "project.cloud.quanttide.com",
-    "studio.health.quanttide.com",
     "studio.agent.cloud.quanttide.com",
     "studio.docs.cloud.quanttide.com",
 ]

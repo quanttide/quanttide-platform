@@ -68,13 +68,11 @@ quanttide-platform/
 | qtcustomer | 客户中心 | — |
 | qtdata | 数据服务 | studio/v0.1.0-beta.4 |
 | qtdocs | 文档中心 | — |
-| qtdrama | 影视业务入口 | — |
 | qtfounder | 创始人项目（创作现场） | site/v0.1.0-beta.2 |
 | qtgame | 游戏业务入口 | — |
 | qtgame-love | 恋爱游戏 | — |
 | qtgame-merge | 合并类游戏合集 | — |
 | qtgame-weiqi | 围棋对弈 | — |
-| qthealth | 健康中心 | — |
 | qtmedia | 媒体中心 | site/v0.1.7 |
 | qtrecurit | 招聘 | site/v0.1.0-beta.4 |
 | qtstore | 门店中心 | — |
