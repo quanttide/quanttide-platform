@@ -331,9 +331,17 @@ APIS=(
   "qtcloud-execute-list-tasks|GET|/qtcloud-execute/api/lists/{id}/tasks|/api/lists/{id}/tasks|$EXECUTE_FC"
   "qtcloud-execute-task-update|PUT|/qtcloud-execute/api/lists/{id}/tasks/{taskId}|/api/lists/{id}/tasks/{taskId}|$EXECUTE_FC"
   "qtcloud-execute-task-delete|DELETE|/qtcloud-execute/api/lists/{id}/tasks/{taskId}|/api/lists/{id}/tasks/{taskId}|$EXECUTE_FC"
-  "qtfounder-health|GET|/qtfounder/health|/health|$QTFUNDER_FC"
-  "qtfounder-chapters|GET|/qtfounder/chapters|/chapters|$QTFUNDER_FC"
-  "qtfounder-memory|GET|/qtfounder/memory|/memory|$QTFUNDER_FC"
+  # qtfounder provider：账号回查身份云 + 家庭记忆（读公开，写靠应用层鉴权）
+  "qtfounder-healthz|GET|/qtfounder/healthz|/healthz|$QTFUNDER_FC"
+  "qtfounder-version|GET|/qtfounder/version|/version|$QTFUNDER_FC"
+  "qtfounder-me|GET|/qtfounder/me|/me|$QTFUNDER_FC"
+  "qtfounder-families|GET|/qtfounder/family/families|/family/families|$QTFUNDER_FC"
+  "qtfounder-families-create|POST|/qtfounder/family/families|/family/families|$QTFUNDER_FC"
+  "qtfounder-family|GET|/qtfounder/family/families/{id}|/family/families/{id}|$QTFUNDER_FC"
+  "qtfounder-family-put|PUT|/qtfounder/family/families/{id}|/family/families/{id}|$QTFUNDER_FC"
+  "qtfounder-family-delete|DELETE|/qtfounder/family/families/{id}|/family/families/{id}|$QTFUNDER_FC"
+  "qtfounder-family-events|GET|/qtfounder/family/families/{id}/events|/family/families/{id}/events|$QTFUNDER_FC"
+  "qtfounder-family-events-create|POST|/qtfounder/family/families/{id}/events|/family/families/{id}/events|$QTFUNDER_FC"
   # qtcloud-drama：制作单与视频（影视制作工作台 provider，Go / FC custom runtime）
   "qtcloud-drama-health|GET|/qtcloud-drama/health|/health|$DRAMA_FC"
   # qtcloud-create：租户 → 类别 → 创意（内容服务 provider，Go / FC custom container）
