@@ -434,6 +434,12 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
     P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"class_id","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"class_id"},{"ServiceParameterName":"learner_id","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"learner_id"},{"ServiceParameterName":"class_name","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"class_name"}]' 
     P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"class_id","RequestParameterName":"class_id"},{"ServiceParameterName":"learner_id","RequestParameterName":"learner_id"},{"ServiceParameterName":"class_name","RequestParameterName":"class_name"}]' 
   fi
+  if [[ "$reqpath" == /qtrecurit/* ]]; then
+    # 招聘：透传 Authorization 与 token 查询参数（报名者凭一次性查询凭证自查申请；不声明就会在网关被丢掉，表现为 401）
+    P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"JWT Bearer"},{"ApiParameterName":"token","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"application query token"}]'
+    P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"token","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"token"}]'
+    P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"token","RequestParameterName":"token"}]'
+  fi
   if [[ "$reqpath" == /qtcloud-work/* ]]; then
     # qtcloud-work 工作区接口：透传共享令牌、乐观锁与 Authorization
     P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"Bearer"},{"ApiParameterName":"X-Qtcloud-Work-Token","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"work token"},{"ApiParameterName":"If-Match","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"etag"},{"ApiParameterName":"workspace","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"workspace"}]'
