@@ -499,6 +499,10 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
     if [[ "$reqpath" == /qtcloud-human/api/v1/recruitment* ]]; then
       DIFF="${DIFF:+$DIFF; }constant-parameters 刷新"
     fi
+    # 招聘的报名者自查靠 query 里的 token：DIFF 只比 method/path/地址，不比参数，改了参数也不会触发更新，这里强制刷新
+    if [[ "$reqpath" == /qtrecurit/* ]]; then
+      DIFF="${DIFF:+$DIFF; }token 查询参数透传（强制刷新）"
+    fi
     if [ -z "$DIFF" ]; then
       echo "api unchanged: $name"
       NEED_DEPLOY=0
