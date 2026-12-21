@@ -38,6 +38,7 @@ QTRECURIT_FC="https://qtrecurit-prod-caclwiwhtv.cn-hangzhou.fcapp.run"
 QTCLOUD_FC="https://qtcloud-prod-assxhjdbjh.cn-hangzhou.fcapp.run"
 QTCLOUD_WORK_FC="https://qtcloudork-prod-gnuqewuinh.cn-hangzhou.fcapp.run"
 QTCLOUD_CODE_FC="https://qtcloudode-prod-gnueeosinh.cn-hangzhou.fcapp.run"
+CONNECT_FC="https://qtcloudect-prod-boevshysfa.cn-hangzhou.fcapp.run"
 HUMAN_GATEWAY_SHARED_SECRET="${QTCLOUD_HUMAN_GATEWAY_SHARED_SECRET:-}"
 
 # retry：aliyun CLI 偶发 DNS 超时（本地网络），重试 8 次
@@ -371,6 +372,38 @@ APIS=(
   "qtcloud-drama-video|GET|/qtcloud-drama/videos/{name}|/videos/{name}|$DRAMA_FC"
   "qtcloud-drama-video-put|PUT|/qtcloud-drama/videos/{name}|/videos/{name}|$DRAMA_FC"
   "qtcloud-drama-video-delete|DELETE|/qtcloud-drama/videos/{name}|/videos/{name}|$DRAMA_FC"
+  # qtcloud-connect：沟通云数据面（消息只读、共识、共识关系、共识图、备忘；读公开，写透传 Authorization 由 provider 校验身份云）
+  "qtcloud-connect-healthz|GET|/qtcloud-connect/healthz|/healthz|$CONNECT_FC"
+  "qtcloud-connect-messages|GET|/qtcloud-connect/messages|/messages|$CONNECT_FC"
+  "qtcloud-connect-message|GET|/qtcloud-connect/messages/{id}|/messages/{id}|$CONNECT_FC"
+  "qtcloud-connect-consensuses|GET|/qtcloud-connect/consensuses|/consensuses|$CONNECT_FC"
+  "qtcloud-connect-consensuses-post|POST|/qtcloud-connect/consensuses|/consensuses|$CONNECT_FC"
+  "qtcloud-connect-consensus|GET|/qtcloud-connect/consensuses/{id}|/consensuses/{id}|$CONNECT_FC"
+  "qtcloud-connect-consensus-put|PUT|/qtcloud-connect/consensuses/{id}|/consensuses/{id}|$CONNECT_FC"
+  "qtcloud-connect-consensus-confirm|POST|/qtcloud-connect/consensuses/confirm|/consensuses/confirm|$CONNECT_FC"
+  "qtcloud-connect-consensus-deprecate|POST|/qtcloud-connect/consensuses/deprecate|/consensuses/deprecate|$CONNECT_FC"
+  "qtcloud-connect-consensus-relations|GET|/qtcloud-connect/consensuses/{id}/relations|/consensuses/{id}/relations|$CONNECT_FC"
+  "qtcloud-connect-relation-post|POST|/qtcloud-connect/consensus-relations|/consensus-relations|$CONNECT_FC"
+  "qtcloud-connect-relation|GET|/qtcloud-connect/consensus-relations/{id}|/consensus-relations/{id}|$CONNECT_FC"
+  "qtcloud-connect-relation-delete|DELETE|/qtcloud-connect/consensus-relations/{id}|/consensus-relations/{id}|$CONNECT_FC"
+  "qtcloud-connect-graphs|GET|/qtcloud-connect/consensus-graphs|/consensus-graphs|$CONNECT_FC"
+  "qtcloud-connect-graphs-post|POST|/qtcloud-connect/consensus-graphs|/consensus-graphs|$CONNECT_FC"
+  "qtcloud-connect-graph|GET|/qtcloud-connect/consensus-graphs/{id}|/consensus-graphs/{id}|$CONNECT_FC"
+  "qtcloud-connect-graph-put|PUT|/qtcloud-connect/consensus-graphs/{id}|/consensus-graphs/{id}|$CONNECT_FC"
+  "qtcloud-connect-graph-node-post|POST|/qtcloud-connect/consensus-graphs/{id}/nodes|/consensus-graphs/{id}/nodes|$CONNECT_FC"
+  "qtcloud-connect-graph-node-delete|DELETE|/qtcloud-connect/consensus-graphs/{id}/nodes/{consensus_id}|/consensus-graphs/{id}/nodes/{consensus_id}|$CONNECT_FC"
+  "qtcloud-connect-graph-node-position|PUT|/qtcloud-connect/consensus-graphs/{id}/nodes/{consensus_id}/position|/consensus-graphs/{id}/nodes/{consensus_id}/position|$CONNECT_FC"
+  "qtcloud-connect-graph-relations-post|POST|/qtcloud-connect/consensus-graphs/{id}/relations|/consensus-graphs/{id}/relations|$CONNECT_FC"
+  "qtcloud-connect-graph-edge-post|POST|/qtcloud-connect/consensus-graphs/{id}/edges|/consensus-graphs/{id}/edges|$CONNECT_FC"
+  "qtcloud-connect-graph-edge-delete|DELETE|/qtcloud-connect/consensus-graphs/{id}/edges/{relation_id}|/consensus-graphs/{id}/edges/{relation_id}|$CONNECT_FC"
+  "qtcloud-connect-memos|GET|/qtcloud-connect/memos|/memos|$CONNECT_FC"
+  "qtcloud-connect-memos-post|POST|/qtcloud-connect/memos|/memos|$CONNECT_FC"
+  "qtcloud-connect-memo|GET|/qtcloud-connect/memos/{id}|/memos/{id}|$CONNECT_FC"
+  "qtcloud-connect-memo-put|PUT|/qtcloud-connect/memos/{id}|/memos/{id}|$CONNECT_FC"
+  "qtcloud-connect-memo-messages|POST|/qtcloud-connect/memos/{id}/messages|/memos/{id}/messages|$CONNECT_FC"
+  "qtcloud-connect-memo-settle|POST|/qtcloud-connect/memos/{id}/settle|/memos/{id}/settle|$CONNECT_FC"
+  "qtcloud-connect-memo-archive|POST|/qtcloud-connect/memos/{id}/archive|/memos/{id}/archive|$CONNECT_FC"
+  "qtcloud-connect-memo-lineage|GET|/qtcloud-connect/memos/{id}/lineage|/memos/{id}/lineage|$CONNECT_FC"
 )
 
 # 线上定义与清单的逐字段比对（只读）：输出灰度描述，空字符串表示一致。
@@ -427,6 +460,12 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
     P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"JWT Bearer"},{"ApiParameterName":"X-Qtcloud-Tenant","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"tenant"},{"ApiParameterName":"If-Match","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"etag"},{"ApiParameterName":"surface","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"surface"},{"ApiParameterName":"withCounts","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"withCounts"},{"ApiParameterName":"force","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"force"},{"ApiParameterName":"prefix","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"prefix"},{"ApiParameterName":"limit","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"limit"},{"ApiParameterName":"cursor","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"cursor"},{"ApiParameterName":"raw","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"raw"},{"ApiParameterName":"path","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"agent workspace path"},{"ApiParameterName":"project","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"project"},{"ApiParameterName":"workspace","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"workspace"}]'
     P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"X-Qtcloud-Tenant","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"X-Qtcloud-Tenant"},{"ServiceParameterName":"If-Match","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"If-Match"},{"ServiceParameterName":"surface","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"surface"},{"ServiceParameterName":"withCounts","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"withCounts"},{"ServiceParameterName":"force","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"force"},{"ServiceParameterName":"prefix","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"prefix"},{"ServiceParameterName":"limit","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"limit"},{"ServiceParameterName":"cursor","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"cursor"},{"ServiceParameterName":"raw","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"raw"},{"ServiceParameterName":"path","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"path"},{"ServiceParameterName":"project","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"project"},{"ServiceParameterName":"workspace","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"workspace"}]'
     P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"X-Qtcloud-Tenant","RequestParameterName":"X-Qtcloud-Tenant"},{"ServiceParameterName":"If-Match","RequestParameterName":"If-Match"},{"ServiceParameterName":"surface","RequestParameterName":"surface"},{"ServiceParameterName":"withCounts","RequestParameterName":"withCounts"},{"ServiceParameterName":"force","RequestParameterName":"force"},{"ServiceParameterName":"prefix","RequestParameterName":"prefix"},{"ServiceParameterName":"limit","RequestParameterName":"limit"},{"ServiceParameterName":"cursor","RequestParameterName":"cursor"},{"ServiceParameterName":"raw","RequestParameterName":"raw"},{"ServiceParameterName":"path","RequestParameterName":"path"},{"ServiceParameterName":"project","RequestParameterName":"project"},{"ServiceParameterName":"workspace","RequestParameterName":"workspace"}]'
+  fi
+  if [[ "$reqpath" == /qtcloud-connect/* ]]; then
+    # 沟通云数据面：透传 Authorization 与列表/筛选查询参数（传统网关默认丢弃未定义参数）
+    P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"JWT Bearer"},{"ApiParameterName":"page","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"page"},{"ApiParameterName":"page_size","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"page_size"},{"ApiParameterName":"status","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"status"},{"ApiParameterName":"direction","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"direction"},{"ApiParameterName":"relation_type","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"relation_type"}]'
+    P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"page","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"page"},{"ServiceParameterName":"page_size","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"page_size"},{"ServiceParameterName":"status","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"status"},{"ServiceParameterName":"direction","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"direction"},{"ServiceParameterName":"relation_type","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"relation_type"}]'
+    P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"page","RequestParameterName":"page"},{"ServiceParameterName":"page_size","RequestParameterName":"page_size"},{"ServiceParameterName":"status","RequestParameterName":"status"},{"ServiceParameterName":"direction","RequestParameterName":"direction"},{"ServiceParameterName":"relation_type","RequestParameterName":"relation_type"}]'
   fi
   if [[ "$reqpath" == /qtcloud-learn/* ]]; then
     # 学习云报名接口：透传 Authorization 与 class_id 查询参数
