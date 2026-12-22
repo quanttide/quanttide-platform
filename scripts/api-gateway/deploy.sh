@@ -35,6 +35,7 @@ QTCLASS_FC="http://qtclass-prod-gfsxhjdbjt.cn-hangzhou.fcapp.run"
 QTDATA_FC="http://qtdata-prod-qrjvmoikjm.cn-hangzhou.fcapp.run"
 LEARN_FC="https://qtcloudarn-prod-eqphqlhpoh.cn-hangzhou.fcapp.run"
 QTRECURIT_FC="https://qtrecurit-prod-caclwiwhtv.cn-hangzhou.fcapp.run"
+QTSTORE_FC="https://qtstore-prod-htsxhjntjh.cn-hangzhou.fcapp.run"
 QTCLOUD_FC="https://qtcloud-prod-assxhjdbjh.cn-hangzhou.fcapp.run"
 QTCLOUD_WORK_FC="https://qtcloudork-prod-gnuqewuinh.cn-hangzhou.fcapp.run"
 QTCLOUD_CODE_FC="https://qtcloudode-prod-gnueeosinh.cn-hangzhou.fcapp.run"
@@ -311,6 +312,15 @@ APIS=(
   "qtrecurit-applications|GET|/qtrecurit/applications|/applications|$QTRECURIT_FC"
   "qtrecurit-application|GET|/qtrecurit/applications/{id}|/applications/{id}|$QTRECURIT_FC"
   "qtrecurit-application-put|PUT|/qtrecurit/applications/{id}|/applications/{id}|$QTRECURIT_FC"
+  # qtstore：门店中心（门店只读、订单写入、经营汇总）。公开接口，不带认证；
+  # 订单与汇总按 storeId 筛，query 参数在下方的参数分支里声明（不声明会被网关丢掉）。
+  "qtstore-healthz|GET|/qtstore/healthz|/healthz|$QTSTORE_FC"
+  "qtstore-version|GET|/qtstore/version|/version|$QTSTORE_FC"
+  "qtstore-stores|GET|/qtstore/stores|/stores|$QTSTORE_FC"
+  "qtstore-store|GET|/qtstore/stores/{id}|/stores/{id}|$QTSTORE_FC"
+  "qtstore-orders-post|POST|/qtstore/orders|/orders|$QTSTORE_FC"
+  "qtstore-orders|GET|/qtstore/orders|/orders|$QTSTORE_FC"
+  "qtstore-orders-summary|GET|/qtstore/orders/summary|/orders/summary|$QTSTORE_FC"
   "qtrecurit-application-delete|DELETE|/qtrecurit/applications/{id}|/applications/{id}|$QTRECURIT_FC"
   "qtrecurit-candidates|GET|/qtrecurit/candidates|/candidates|$QTRECURIT_FC"
   "qtrecurit-candidates-post|POST|/qtrecurit/candidates|/candidates|$QTRECURIT_FC"
@@ -473,6 +483,12 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
     P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"JWT Bearer"},{"ApiParameterName":"class_id","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"class_id"},{"ApiParameterName":"learner_id","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"learner_id"},{"ApiParameterName":"class_name","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"class_name"}]' 
     P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"class_id","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"class_id"},{"ServiceParameterName":"learner_id","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"learner_id"},{"ServiceParameterName":"class_name","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"class_name"}]' 
     P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"class_id","RequestParameterName":"class_id"},{"ServiceParameterName":"learner_id","RequestParameterName":"learner_id"},{"ServiceParameterName":"class_name","RequestParameterName":"class_name"}]' 
+  fi
+  if [[ "$reqpath" == /qtstore/* ]]; then
+    # 门店中心：公开接口，只透传 storeId 查询参数
+    P_REQ='[{"ApiParameterName":"storeId","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"storeId"}]'
+    P_SVC='[{"ServiceParameterName":"storeId","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"storeId"}]'
+    P_MAP='[{"ServiceParameterName":"storeId","RequestParameterName":"storeId"}]'
   fi
   if [[ "$reqpath" == /qtrecurit/* ]]; then
     # 招聘：透传 Authorization 与 token 查询参数（报名者凭一次性查询凭证自查申请；不声明就会在网关被丢掉，表现为 401）
