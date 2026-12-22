@@ -372,9 +372,10 @@ APIS=(
   "qtcloud-drama-video|GET|/qtcloud-drama/videos/{name}|/videos/{name}|$DRAMA_FC"
   "qtcloud-drama-video-put|PUT|/qtcloud-drama/videos/{name}|/videos/{name}|$DRAMA_FC"
   "qtcloud-drama-video-delete|DELETE|/qtcloud-drama/videos/{name}|/videos/{name}|$DRAMA_FC"
-  # qtcloud-connect：沟通云数据面（消息只读、共识、共识关系、共识图、备忘；读公开，写透传 Authorization 由 provider 校验身份云）
+  # qtcloud-connect：沟通云数据面（消息发送与读取、共识、共识关系、共识图、备忘；消息与写要 Authorization，其余读公开）
   "qtcloud-connect-healthz|GET|/qtcloud-connect/healthz|/healthz|$CONNECT_FC"
   "qtcloud-connect-messages|GET|/qtcloud-connect/messages|/messages|$CONNECT_FC"
+  "qtcloud-connect-messages-post|POST|/qtcloud-connect/messages|/messages|$CONNECT_FC"
   "qtcloud-connect-message|GET|/qtcloud-connect/messages/{id}|/messages/{id}|$CONNECT_FC"
   "qtcloud-connect-consensuses|GET|/qtcloud-connect/consensuses|/consensuses|$CONNECT_FC"
   "qtcloud-connect-consensuses-post|POST|/qtcloud-connect/consensuses|/consensuses|$CONNECT_FC"
