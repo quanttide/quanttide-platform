@@ -191,6 +191,7 @@ APIS=(
   "qtcloud-meta-golden-create|POST|/qtcloud-meta/golden|/golden|$QTCLOUD_META_FC"
   "qtcloud-meta-mapping-get|GET|/qtcloud-meta/mapping/{source_sys}/{source_id}|/mapping/{source_sys}/{source_id}|$QTCLOUD_META_FC"
   "qtcloud-meta-ontology-get|GET|/qtcloud-meta/ontology|/ontology|$QTCLOUD_META_FC"
+  "qtcloud-meta-ontology-put|PUT|/qtcloud-meta/ontology|/ontology|$QTCLOUD_META_FC"
   "qtcloud-meta-quarantine-list|GET|/qtcloud-meta/quarantine|/quarantine|$QTCLOUD_META_FC"
   "qtcloud-meta-quarantine-get|GET|/qtcloud-meta/quarantine/{name}|/quarantine/{name}|$QTCLOUD_META_FC"
   "qtcloud-pay-healthz|GET|/qtcloud-pay/healthz|/healthz|$PAY_FC"
