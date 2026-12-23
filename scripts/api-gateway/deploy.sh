@@ -39,6 +39,7 @@ QTSTORE_FC="https://qtstore-prod-htsxhjntjh.cn-hangzhou.fcapp.run"
 QTCLOUD_FC="https://qtcloud-prod-assxhjdbjh.cn-hangzhou.fcapp.run"
 QTCLOUD_WORK_FC="https://qtcloudork-prod-gnuqewuinh.cn-hangzhou.fcapp.run"
 QTCLOUD_CODE_FC="https://qtcloudode-prod-gnueeosinh.cn-hangzhou.fcapp.run"
+QTCLOUD_META_FC="https://qtcloudeta-prod-gnukkyoinh.cn-hangzhou.fcapp.run"
 CONNECT_FC="https://qtcloudect-prod-boevshysfa.cn-hangzhou.fcapp.run"
 HUMAN_GATEWAY_SHARED_SECRET="${QTCLOUD_HUMAN_GATEWAY_SHARED_SECRET:-}"
 
@@ -177,6 +178,10 @@ APIS=(
   "qtcloud-code-assistant-session-delete|DELETE|/qtcloud-code/assistant/sessions/{sessionId}|/assistant/sessions/{sessionId}|$QTCLOUD_CODE_FC"
   "qtcloud-code-assistant-deliverable-changes|GET|/qtcloud-code/assistant/sessions/{sessionId}/deliverable/changes|/assistant/sessions/{sessionId}/deliverable/changes|$QTCLOUD_CODE_FC"
   "qtcloud-code-assistant-deliverable-apply|POST|/qtcloud-code/assistant/sessions/{sessionId}/deliverable/apply|/assistant/sessions/{sessionId}/deliverable/apply|$QTCLOUD_CODE_FC"
+  # qtcloud-meta provider：元云服务骨架与身份回查（本版只有这三条，默认透传 Authorization）
+  "qtcloud-meta-healthz|GET|/qtcloud-meta/healthz|/healthz|$QTCLOUD_META_FC"
+  "qtcloud-meta-version|GET|/qtcloud-meta/version|/version|$QTCLOUD_META_FC"
+  "qtcloud-meta-me|GET|/qtcloud-meta/me|/me|$QTCLOUD_META_FC"
   "qtcloud-pay-healthz|GET|/qtcloud-pay/healthz|/healthz|$PAY_FC"
   "qtcloud-pay-accounts|POST|/qtcloud-pay/accounts|/accounts|$PAY_FC"
   "qtcloud-pay-account-get|GET|/qtcloud-pay/accounts/{id}|/accounts/{id}|$PAY_FC"
