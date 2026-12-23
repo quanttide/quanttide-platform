@@ -185,14 +185,14 @@ APIS=(
   "qtcloud-meta-categories|GET|/qtcloud-meta/categories|/categories|$QTCLOUD_META_FC"
   "qtcloud-meta-category|GET|/qtcloud-meta/categories/{name}|/categories/{name}|$QTCLOUD_META_FC"
   # qtcloud-meta 数据面 REST（按实体 slug 分片；本体 ontology/{slug}.yaml、黄金记录 golden/{slug}/）
-  "qtcloud-meta-golden-list|GET|/qtcloud-meta/golden/{slug}|/golden/{slug}|$QTCLOUD_META_FC"
-  "qtcloud-meta-golden-index|GET|/qtcloud-meta/golden/{slug}/index|/golden/{slug}/index|$QTCLOUD_META_FC"
-  "qtcloud-meta-golden-get|GET|/qtcloud-meta/golden/{slug}/{mdm_id}|/golden/{slug}/{mdm_id}|$QTCLOUD_META_FC"
-  "qtcloud-meta-golden-create|POST|/qtcloud-meta/golden/{slug}|/golden/{slug}|$QTCLOUD_META_FC"
+  "qtcloud-meta-golden-list-by-slug|GET|/qtcloud-meta/golden/{slug}|/golden/{slug}|$QTCLOUD_META_FC"
+  "qtcloud-meta-golden-index-by-slug|GET|/qtcloud-meta/golden/{slug}/index|/golden/{slug}/index|$QTCLOUD_META_FC"
+  "qtcloud-meta-golden-by-slug|GET|/qtcloud-meta/golden/{slug}/{mdm_id}|/golden/{slug}/{mdm_id}|$QTCLOUD_META_FC"
+  "qtcloud-meta-golden-create-by-slug|POST|/qtcloud-meta/golden/{slug}|/golden/{slug}|$QTCLOUD_META_FC"
   "qtcloud-meta-mapping-get|GET|/qtcloud-meta/mapping/{source_sys}/{source_id}|/mapping/{source_sys}/{source_id}|$QTCLOUD_META_FC"
   "qtcloud-meta-ontology-list|GET|/qtcloud-meta/ontology|/ontology|$QTCLOUD_META_FC"
-  "qtcloud-meta-ontology-get|GET|/qtcloud-meta/ontology/{slug}|/ontology/{slug}|$QTCLOUD_META_FC"
-  "qtcloud-meta-ontology-put|PUT|/qtcloud-meta/ontology/{slug}|/ontology/{slug}|$QTCLOUD_META_FC"
+  "qtcloud-meta-ontology-by-slug|GET|/qtcloud-meta/ontology/{slug}|/ontology/{slug}|$QTCLOUD_META_FC"
+  "qtcloud-meta-ontology-put-by-slug|PUT|/qtcloud-meta/ontology/{slug}|/ontology/{slug}|$QTCLOUD_META_FC"
   "qtcloud-meta-quarantine-list|GET|/qtcloud-meta/quarantine|/quarantine|$QTCLOUD_META_FC"
   "qtcloud-meta-quarantine-get|GET|/qtcloud-meta/quarantine/{name}|/quarantine/{name}|$QTCLOUD_META_FC"
   "qtcloud-pay-healthz|GET|/qtcloud-pay/healthz|/healthz|$PAY_FC"
@@ -620,6 +620,14 @@ done
 
 # 已下线 API 清理：从清单移除的旧路由按名幂等删除，避免网关残留
 STALE_APIS=(
+  # 已发布 API 不允许改路径（UnsupportModifyPath）：qtcloud-meta 数据面改按实体 slug 分片后，
+  # 下面六个旧名（路径不再存在）在此回收；新路径用 *-by-slug 新名重建
+  "qtcloud-meta-golden-list"
+  "qtcloud-meta-golden-index"
+  "qtcloud-meta-golden-get"
+  "qtcloud-meta-golden-create"
+  "qtcloud-meta-ontology-get"
+  "qtcloud-meta-ontology-put"
   "qtcloud-gitea-health"
   "qtrecurit-assessments"
   "qtrecurit-assessment"
