@@ -182,6 +182,8 @@ APIS=(
   "qtcloud-meta-healthz|GET|/qtcloud-meta/healthz|/healthz|$QTCLOUD_META_FC"
   "qtcloud-meta-version|GET|/qtcloud-meta/version|/version|$QTCLOUD_META_FC"
   "qtcloud-meta-me|GET|/qtcloud-meta/me|/me|$QTCLOUD_META_FC"
+  "qtcloud-meta-categories|GET|/qtcloud-meta/categories|/categories|$QTCLOUD_META_FC"
+  "qtcloud-meta-category|GET|/qtcloud-meta/categories/{name}|/categories/{name}|$QTCLOUD_META_FC"
   "qtcloud-pay-healthz|GET|/qtcloud-pay/healthz|/healthz|$PAY_FC"
   "qtcloud-pay-accounts|POST|/qtcloud-pay/accounts|/accounts|$PAY_FC"
   "qtcloud-pay-account-get|GET|/qtcloud-pay/accounts/{id}|/accounts/{id}|$PAY_FC"
