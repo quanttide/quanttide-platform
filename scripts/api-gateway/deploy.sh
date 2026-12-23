@@ -200,7 +200,7 @@ APIS=(
   "qtcloud-delib-resolutions|GET|/qtcloud-delib/resolutions|/resolutions|$DELIB_FC"
   "qtcloud-delib-resolutions-post|POST|/qtcloud-delib/resolutions|/resolutions|$DELIB_FC"
   "qtcloud-delib-resolution-delete|DELETE|/qtcloud-delib/resolutions/{name}|/resolutions/{name}|$DELIB_FC"
-  # qtcloud-course：课程树 Course → Lesson → Scene，Criterion 为子资源，方案组装挂课程下（34 条路由全挂）
+  # qtcloud-course：课程树 Course → Lesson → Scene，Criterion 为子资源，方案组装挂课程下；学年字典 /levels 同构（39 条路由全挂）
   "qtcloud-course-health|GET|/qtcloud-course/health|/healthz|$COURSE_FC"
   "qtcloud-course-courses|GET|/qtcloud-course/courses|/courses|$COURSE_FC"
   "qtcloud-course-courses-post|POST|/qtcloud-course/courses|/courses|$COURSE_FC"
@@ -235,6 +235,11 @@ APIS=(
   "qtcloud-course-course-prompt|GET|/qtcloud-course/courses/{courseId}/prompt/{example}/{lessonId}|/courses/{courseId}/prompt/{example}/{lessonId}|$COURSE_FC"
   "qtcloud-course-course-plans|GET|/qtcloud-course/courses/{courseId}/plans|/courses/{courseId}/plans|$COURSE_FC"
   "qtcloud-course-course-plans-post|POST|/qtcloud-course/courses/{courseId}/plans|/courses/{courseId}/plans|$COURSE_FC"
+  "qtcloud-course-levels|GET|/qtcloud-course/levels|/levels|$COURSE_FC"
+  "qtcloud-course-levels-post|POST|/qtcloud-course/levels|/levels|$COURSE_FC"
+  "qtcloud-course-level|GET|/qtcloud-course/levels/{id}|/levels/{id}|$COURSE_FC"
+  "qtcloud-course-level-put|PUT|/qtcloud-course/levels/{id}|/levels/{id}|$COURSE_FC"
+  "qtcloud-course-level-delete|DELETE|/qtcloud-course/levels/{id}|/levels/{id}|$COURSE_FC"
   "qtcloud-finance-budgets|GET|/qtcloud-finance/budgets|/budgets|$FINANCE_FC"
   "qtcloud-finance-budgets-post|POST|/qtcloud-finance/budgets|/budgets|$FINANCE_FC"
   "qtcloud-finance-budget|GET|/qtcloud-finance/budgets/{id}|/budgets/{id}|$FINANCE_FC"
