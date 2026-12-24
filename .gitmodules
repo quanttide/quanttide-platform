@@ -189,9 +189,6 @@
 [submodule "apps/qtstore"]
 	path = apps/qtstore
 	url = https://github.com/quanttide/qtstore
-[submodule "apps/qtsupport"]
-	path = apps/qtsupport
-	url = https://github.com/quanttide/qtsupport
 [submodule "apps/qttech"]
 	path = apps/qttech
 	url = https://github.com/quanttide/qttech

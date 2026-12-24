@@ -76,7 +76,6 @@ quanttide-platform/
 | qtmedia | 媒体中心 | site/v0.1.7 |
 | qtrecurit | 招聘 | site/v0.1.0-beta.4 |
 | qtstore | 门店中心 | provider/v0.1.0-alpha.4 |
-| qtsupport | 客户支持官网 | — |
 | qttech | 科技站 | — |
 | qtweb | 官网 | v0.1.0-alpha.1 |
 
