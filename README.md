@@ -48,7 +48,7 @@ quanttide-platform/
 | qtcloud-knowl | 知识云 | cli/v0.2.2 |
 | qtcloud-learn | 学习云 | — |
 | qtcloud-media | 媒体云 | — |
-| qtcloud-meta | 元云 | cli/v0.1.1-rc.1 |
+| qtcloud-meta | 元云 | cli/v0.1.1 |
 | qtcloud-market | 营销云 | site/v0.1.0 |
 | qtcloud-org | 组织云 | lite/v0.1.1 |
 | qtcloud-pay | 支付云 | provider/v0.1.0-alpha.8 |
