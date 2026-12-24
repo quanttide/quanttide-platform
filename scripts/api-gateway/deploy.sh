@@ -544,6 +544,12 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
     P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"limit","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"limit"}]'
     P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"limit","RequestParameterName":"limit"}]'
   fi
+  if [[ "$name" == "qtcloud-meta-domain-golden-list" ]]; then
+    # 元云黄金记录列表：limit 查询参数需透传（传统网关默认丢弃未定义参数）
+    P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"JWT Bearer"},{"ApiParameterName":"limit","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"limit"}]'
+    P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"limit","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"limit"}]'
+    P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"limit","RequestParameterName":"limit"}]'
+  fi
   if [[ "$reqpath" == "/qtcloud-auth/oauth/authorize" ]]; then
     # OIDC 授权端点：浏览器会话/CSRF Cookie 必须透传；GET 的授权参数在 query（传统网关默认丢弃未定义参数）
     if [[ "$method" == "GET" ]]; then
@@ -582,6 +588,10 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
     # 招聘的报名者自查靠 query 里的 token：DIFF 只比 method/path/地址，不比参数，改了参数也不会触发更新，这里强制刷新
     if [[ "$reqpath" == /qtrecurit/* ]]; then
       DIFF="${DIFF:+$DIFF; }token 查询参数透传（强制刷新）"
+    fi
+    # 元云黄金记录列表的 limit 透传：DIFF 只比 method/path/地址，不比参数，这里强制刷新
+    if [[ "$name" == "qtcloud-meta-domain-golden-list" ]]; then
+      DIFF="${DIFF:+$DIFF; }limit 查询参数透传（强制刷新）"
     fi
     if [ -z "$DIFF" ]; then
       echo "api unchanged: $name"

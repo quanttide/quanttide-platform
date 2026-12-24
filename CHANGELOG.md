@@ -1,5 +1,6 @@
 ## [Unreleased]
 
+- API 网关 qtcloud-meta 黄金记录列表透传 `limit` 查询参数：`/qtcloud-meta/domains/{domain}/golden/{slug}` 不再丢参，`golden list --limit` 线上生效
 - API 网关补齐 qtcloud-work `/chat*` 八条路由（对话、消息历史、工作区变更与写回），透传 `X-Qtcloud-Work-Token` 与 `workspace` 查询参数；Lite 的对话与成果页面恢复可用
 - 移除 `apps/qthealth`、`apps/qtdrama` 子模块（两仓移交 quanttide-archive 归档）：健康站 `health.quanttide.com`、`studio.health.quanttide.com` 与影视站 `drama.quanttide.com` 下线，域名/DNS/桶清除；SSL 续期域名清单同步去掉这两个 health 域名
 - API 网关补齐服务账号与支付接入路由：qtcloud-auth 客户端停用/轮换 secret 并与既有设备授权路由对齐；qtcloud-pay 钱包、账户、券、订单、支付与对账端点；qtclass 支付代理（钱包、订单、支付、运营发券）；管理员端点透传 `X-Admin-Token`，支付与课堂路由透传 `limit` 查询参数
