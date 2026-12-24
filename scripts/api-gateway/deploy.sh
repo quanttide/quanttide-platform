@@ -41,6 +41,7 @@ QTCLOUD_WORK_FC="https://qtcloudork-prod-gnuqewuinh.cn-hangzhou.fcapp.run"
 QTCLOUD_CODE_FC="https://qtcloudode-prod-gnueeosinh.cn-hangzhou.fcapp.run"
 QTCLOUD_META_FC="https://qtcloudeta-prod-gnukkyoinh.cn-hangzhou.fcapp.run"
 CONNECT_FC="https://qtcloudect-prod-boevshysfa.cn-hangzhou.fcapp.run"
+QTCLOUD_SUPPORT_FC="https://qtcloudort-prod-boofkxsdfa.cn-hangzhou.fcapp.run"
 HUMAN_GATEWAY_SHARED_SECRET="${QTCLOUD_HUMAN_GATEWAY_SHARED_SECRET:-}"
 
 # retry：aliyun CLI 偶发 DNS 超时（本地网络），重试 8 次
@@ -439,6 +440,10 @@ APIS=(
   "qtcloud-connect-memo-settle|POST|/qtcloud-connect/memos/{id}/settle|/memos/{id}/settle|$CONNECT_FC"
   "qtcloud-connect-memo-archive|POST|/qtcloud-connect/memos/{id}/archive|/memos/{id}/archive|$CONNECT_FC"
   "qtcloud-connect-memo-lineage|GET|/qtcloud-connect/memos/{id}/lineage|/memos/{id}/lineage|$CONNECT_FC"
+  # qtcloud-support provider：客户支持云服务骨架与身份回查（本版只有这三条，默认透传 Authorization）
+  "qtcloud-support-healthz|GET|/qtcloud-support/healthz|/healthz|$QTCLOUD_SUPPORT_FC"
+  "qtcloud-support-version|GET|/qtcloud-support/version|/version|$QTCLOUD_SUPPORT_FC"
+  "qtcloud-support-me|GET|/qtcloud-support/me|/me|$QTCLOUD_SUPPORT_FC"
 )
 
 # 线上定义与清单的逐字段比对（只读）：输出灰度描述，空字符串表示一致。
