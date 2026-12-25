@@ -9,7 +9,7 @@ Flutter Studio 客户端开发流程。
 
 ## 参考技能
 
-- devops-commit: 提交代码变更
+- qtcloud-github-commit: 提交代码变更
 
 ## 工作流
 
@@ -291,7 +291,7 @@ flutter build linux
 
 ### 8. 提交流程
 
-遵循 devops-commit 规范，提交类型：
+遵循 qtcloud-github-commit 规范，提交类型：
 - `feat`: 新功能
 - `fix`: 修复
 - `chore`: 构建/配置变更

@@ -41,8 +41,6 @@ qtcloud-knowl audit
 | Skill | 领域 | 用途 |
 |-------|------|------|
 | devops-code | DevOps | Code 阶段基础设施：脚手架、规范配置、pre-commit、CI 门禁 |
-| devops-commit | DevOps | 规范提交 |
-| devops-release | DevOps | 基于 `qtcloud-devops release` 发布 |
 | code-audit | 编程 | 代码质量审计：lizard 复杂度 + ruff 规范检查 |
 | docs-deploy | 文档 | MyST 文档站构建与 GitHub Pages 部署 |
 | product-brd | 产品 | 业务需求文档编写 |

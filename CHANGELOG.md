@@ -1,6 +1,6 @@
 ## [Unreleased]
 
-- 移出重复技能 `.agents/skills/devops-review`（唯一正本在 qtcloud-github 仓，名 `qtcloud-github-audit`）：AGENTS.md 索引与 `devops-code` 的分工指向同步改
+- 移出重复技能 `.agents/skills/devops-{review,commit,release}`（唯一正本在 qtcloud-github 仓，名 `qtcloud-github-{audit,commit,release}`）：AGENTS.md 索引与 `devops-code` 的分工指向同步改
 - API 网关 qtcloud-meta 黄金记录列表透传 `limit` 查询参数：`/qtcloud-meta/domains/{domain}/golden/{slug}` 不再丢参，`golden list --limit` 线上生效
 - API 网关补齐 qtcloud-work `/chat*` 八条路由（对话、消息历史、工作区变更与写回），透传 `X-Qtcloud-Work-Token` 与 `workspace` 查询参数；Lite 的对话与成果页面恢复可用
 - 移除 `apps/qthealth`、`apps/qtdrama` 子模块（两仓移交 quanttide-archive 归档）：健康站 `health.quanttide.com`、`studio.health.quanttide.com` 与影视站 `drama.quanttide.com` 下线，域名/DNS/桶清除；SSL 续期域名清单同步去掉这两个 health 域名
