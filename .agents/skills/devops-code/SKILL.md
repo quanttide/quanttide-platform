@@ -24,7 +24,7 @@ description: Code 阶段 DevOps 基础设施管理。项目脚手架初始化、
 **不是**本 skill 的职责：
 - 代码质量审计本身（交由 `code-audit`）
 - Git 提交规范（交由 `devops-commit`）
-- 代码审查流程（交由 `devops-review`）
+- 代码审查流程（交由 `qtcloud-github-audit`）
 - 发布流程（交由 `devops-release`）
 
 ## 工作流
