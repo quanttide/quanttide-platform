@@ -44,7 +44,7 @@ quanttide-platform/
 | qtcloud-growth | 增长云 | — |
 | qtcloud-health | 心理健康 | studio/v0.1.0-alpha.1 |
 | qtcloud-human | 人力资源云 | provider/v0.1.0 |
-| qtcloud-infra | 基础设施云 | — |
+| qtcloud-infra | 基础设施云 | cli/v0.1.0-alpha.1 |
 | qtcloud-knowl | 知识云 | cli/v0.2.2 |
 | qtcloud-learn | 学习云 | — |
 | qtcloud-media | 媒体云 | — |
