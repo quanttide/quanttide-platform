@@ -1,5 +1,6 @@
 ## [Unreleased]
 
+- API 网关补齐 qtcloud-code 提交闸门的云上自查结果路由：`/qtcloud-code/codebases/{codebase}/deliverables/{deliverable}/verification` 的 `GET`/`PUT`/`DELETE` 回源 qtcloud-code provider（provider 0.1.0-alpha.5）
 - API 网关补齐 qtcloud-code 系统级契约路由：`/qtcloud-code/contract` 的 `GET`/`PUT`/`DELETE` 回源 qtcloud-code provider `/contract`（代码库作用域契约路由已随 provider 0.1.0-alpha.3 改为系统级，网关同步）
 - 移出重复技能 `.agents/skills/devops-{review,commit,release}`（唯一正本在 qtcloud-github 仓，名 `qtcloud-github-{audit,commit,release}`）：AGENTS.md 索引与 `devops-code` 的分工指向同步改
 - API 网关 qtcloud-meta 黄金记录列表透传 `limit` 查询参数：`/qtcloud-meta/domains/{domain}/golden/{slug}` 不再丢参，`golden list --limit` 线上生效
