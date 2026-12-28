@@ -305,6 +305,9 @@ APIS=(
   "qtclass-cohorts|GET|/qtclass/cohorts|/cohorts|$QTCLASS_FC"
   "qtclass-tasks|GET|/qtclass/tasks|/tasks|$QTCLASS_FC"
   "qtclass-content|GET|/qtclass/content|/content|$QTCLASS_FC"
+  # qtclass 学员作品（provider v0.6.1）：列表与两级档案公开只读，内容由档案里的绝对地址直取
+  "qtclass-portfolios|GET|/qtclass/portfolios|/portfolios|$QTCLASS_FC"
+  "qtclass-portfolio-get|GET|/qtclass/learners/{learnerSlug}/portfolios/{workSlug}|/learners/{learnerSlug}/portfolios/{workSlug}|$QTCLASS_FC"
   "qtclass-me|GET|/qtclass/me|/me|$QTCLASS_FC"
   # 报名：POST 写一条记录、GET 取自己的名单。身份仍由 provider 转 qtcloud-auth 核对，
   # 网关只做转发；报名记录现阶段落函数本地盘（/tmp），容器回收会丢，见 qtclass provider ROADMAP。
