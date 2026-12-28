@@ -289,6 +289,7 @@ APIS=(
   "qtcloud-learn-learners-list|GET|/qtcloud-learn/learners|/learners|$LEARN_FC"
   "qtcloud-learn-learners-post|POST|/qtcloud-learn/learners|/learners|$LEARN_FC"
   "qtcloud-learn-learner-get|GET|/qtcloud-learn/learners/{id}|/learners/{id}|$LEARN_FC"
+  "qtcloud-learn-portfolio-get|GET|/qtcloud-learn/learners/{learnerSlug}/portfolios/{workSlug}|/learners/{learnerSlug}/portfolios/{workSlug}|$LEARN_FC"
   "qtcloud-learn-learner-put|PUT|/qtcloud-learn/learners/{id}|/learners/{id}|$LEARN_FC"
   "qtcloud-learn-learner-delete|DELETE|/qtcloud-learn/learners/{id}|/learners/{id}|$LEARN_FC"
   "qtcloud-learn-enrollments|GET|/qtcloud-learn/enrollments|/enrollments|$LEARN_FC"
