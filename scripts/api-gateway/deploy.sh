@@ -284,6 +284,7 @@ APIS=(
   "qtcloud-learn-class-put|PUT|/qtcloud-learn/classes/{id}|/classes/{id}|$LEARN_FC"
   "qtcloud-learn-class-delete|DELETE|/qtcloud-learn/classes/{id}|/classes/{id}|$LEARN_FC"
   "qtcloud-learn-class-enroll|POST|/qtcloud-learn/classes/{id}/enrollments|/classes/{id}/enrollments|$LEARN_FC"
+  "qtcloud-learn-class-enrollments|GET|/qtcloud-learn/classes/{id}/enrollments|/classes/{id}/enrollments|$LEARN_FC"
   "qtcloud-learn-enrollment-progress|GET|/qtcloud-learn/enrollments/{id}/progress|/enrollments/{id}/progress|$LEARN_FC"
   "qtcloud-learn-enrollment-progress-post|POST|/qtcloud-learn/enrollments/{id}/progress|/enrollments/{id}/progress|$LEARN_FC"
   "qtcloud-learn-learners-list|GET|/qtcloud-learn/learners|/learners|$LEARN_FC"
