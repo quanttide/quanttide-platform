@@ -310,6 +310,8 @@ APIS=(
   "qtcloud-learn-assignments-post|POST|/qtcloud-learn/classes/{id}/assignments|/classes/{id}/assignments|$LEARN_FC"
   "qtcloud-learn-assignment-get|GET|/qtcloud-learn/assignments/{id}|/assignments/{id}|$LEARN_FC"
   "qtcloud-learn-assignment-reconcile|GET|/qtcloud-learn/assignments/{id}/reconcile|/assignments/{id}/reconcile|$LEARN_FC"
+  "qtcloud-learn-exceptions-list|GET|/qtcloud-learn/assignments/{id}/exceptions|/assignments/{id}/exceptions|$LEARN_FC"
+  "qtcloud-learn-exception-handle|POST|/qtcloud-learn/assignments/{id}/exceptions/{learnerId}/handle|/assignments/{id}/exceptions/{learnerId}/handle|$LEARN_FC"
   "qtcloud-learn-submissions-list|GET|/qtcloud-learn/assignments/{id}/submissions|/assignments/{id}/submissions|$LEARN_FC"
   "qtcloud-learn-submissions-post|POST|/qtcloud-learn/assignments/{id}/submissions|/assignments/{id}/submissions|$LEARN_FC"
   "qtcloud-learn-submission-review|POST|/qtcloud-learn/submissions/{id}/review|/submissions/{id}/review|$LEARN_FC"
