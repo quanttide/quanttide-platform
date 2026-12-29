@@ -569,10 +569,10 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
     P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"page","RequestParameterName":"page"},{"ServiceParameterName":"page_size","RequestParameterName":"page_size"},{"ServiceParameterName":"status","RequestParameterName":"status"},{"ServiceParameterName":"direction","RequestParameterName":"direction"},{"ServiceParameterName":"relation_type","RequestParameterName":"relation_type"}]'
   fi
   if [[ "$reqpath" == /qtcloud-learn/* ]]; then
-    # 学习云报名接口：透传 Authorization 与 class_id 查询参数
-    P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"JWT Bearer"},{"ApiParameterName":"class_id","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"class_id"},{"ApiParameterName":"learner_id","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"learner_id"},{"ApiParameterName":"class_name","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"class_name"}]' 
-    P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"class_id","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"class_id"},{"ServiceParameterName":"learner_id","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"learner_id"},{"ServiceParameterName":"class_name","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"class_name"}]' 
-    P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"class_id","RequestParameterName":"class_id"},{"ServiceParameterName":"learner_id","RequestParameterName":"learner_id"},{"ServiceParameterName":"class_name","RequestParameterName":"class_name"}]' 
+    # 学习云接口：透传 Authorization 与 class_id / learner_id / class_name / assignment_id 查询参数
+    P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"JWT Bearer"},{"ApiParameterName":"class_id","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"class_id"},{"ApiParameterName":"learner_id","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"learner_id"},{"ApiParameterName":"class_name","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"class_name"},{"ApiParameterName":"assignment_id","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"assignment_id"}]' 
+    P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"class_id","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"class_id"},{"ServiceParameterName":"learner_id","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"learner_id"},{"ServiceParameterName":"class_name","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"class_name"},{"ServiceParameterName":"assignment_id","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"assignment_id"}]' 
+    P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"class_id","RequestParameterName":"class_id"},{"ServiceParameterName":"learner_id","RequestParameterName":"learner_id"},{"ServiceParameterName":"class_name","RequestParameterName":"class_name"},{"ServiceParameterName":"assignment_id","RequestParameterName":"assignment_id"}]' 
   fi
   if [[ "$reqpath" == /qtstore/* ]]; then
     # 门店中心：公开接口，只透传 storeId 查询参数
@@ -658,6 +658,10 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
     # 元云黄金记录列表的 limit 透传：DIFF 只比 method/path/地址，不比参数，这里强制刷新
     if [[ "$name" == "qtcloud-meta-domain-golden-list" ]]; then
       DIFF="${DIFF:+$DIFF; }limit 查询参数透传（强制刷新）"
+    fi
+    # 学习云作品列表的 assignment_id 查询参数透传：DIFF 不比参数，这里强制刷新
+    if [[ "$name" == "qtcloud-learn-artifacts" ]]; then
+      DIFF="${DIFF:+$DIFF; }assignment_id 查询参数透传（强制刷新）"
     fi
     if [ -z "$DIFF" ]; then
       echo "api unchanged: $name"
