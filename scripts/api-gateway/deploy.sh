@@ -299,6 +299,20 @@ APIS=(
   "qtcloud-learn-artifact-get|GET|/qtcloud-learn/artifacts/{id}|/artifacts/{id}|$LEARN_FC"
   "qtcloud-learn-artifact-put|PUT|/qtcloud-learn/artifacts/{id}|/artifacts/{id}|$LEARN_FC"
   "qtcloud-learn-artifact-delete|DELETE|/qtcloud-learn/artifacts/{id}|/artifacts/{id}|$LEARN_FC"
+  # qtcloud-learn 班委角色与作业循环（v0.1.2）：membership / assignment / submission / me。
+  # FC 平台拦截 PATCH，写操作统一登记 POST 动作别名；路径参数由网关按 {var} 映射，Authorization 透传。
+  "qtcloud-learn-memberships-list|GET|/qtcloud-learn/classes/{id}/memberships|/classes/{id}/memberships|$LEARN_FC"
+  "qtcloud-learn-memberships-post|POST|/qtcloud-learn/classes/{id}/memberships|/classes/{id}/memberships|$LEARN_FC"
+  "qtcloud-learn-membership-update|POST|/qtcloud-learn/memberships/{id}/update|/memberships/{id}/update|$LEARN_FC"
+  "qtcloud-learn-me-memberships|GET|/qtcloud-learn/me/memberships|/me/memberships|$LEARN_FC"
+  "qtcloud-learn-assignments-list|GET|/qtcloud-learn/classes/{id}/assignments|/classes/{id}/assignments|$LEARN_FC"
+  "qtcloud-learn-assignments-post|POST|/qtcloud-learn/classes/{id}/assignments|/classes/{id}/assignments|$LEARN_FC"
+  "qtcloud-learn-assignments-reconcile|POST|/qtcloud-learn/classes/{id}/assignments/reconcile|/classes/{id}/assignments/reconcile|$LEARN_FC"
+  "qtcloud-learn-assignment-get|GET|/qtcloud-learn/assignments/{id}|/assignments/{id}|$LEARN_FC"
+  "qtcloud-learn-submissions-list|GET|/qtcloud-learn/assignments/{id}/submissions|/assignments/{id}/submissions|$LEARN_FC"
+  "qtcloud-learn-submissions-post|POST|/qtcloud-learn/assignments/{id}/submissions|/assignments/{id}/submissions|$LEARN_FC"
+  "qtcloud-learn-submission-review|POST|/qtcloud-learn/submissions/{id}/review|/submissions/{id}/review|$LEARN_FC"
+  "qtcloud-learn-me-submissions|GET|/qtcloud-learn/me/submissions|/me/submissions|$LEARN_FC"
   # qtclass：内容与身份（仓内自持内容 + /me 转发 qtcloud-auth）
   "qtclass-healthz|GET|/qtclass/healthz|/healthz|$QTCLASS_FC"
   "qtclass-courses|GET|/qtclass/courses|/courses|$QTCLASS_FC"
