@@ -297,6 +297,7 @@ APIS=(
   "qtcloud-learn-artifact-put|PUT|/qtcloud-learn/artifacts/{id}|/artifacts/{id}|$LEARN_FC"
   "qtcloud-learn-artifact-delete|DELETE|/qtcloud-learn/artifacts/{id}|/artifacts/{id}|$LEARN_FC"
   # qtcloud-learn 班级管理员授权与作业循环（v0.2.0-alpha.1）：授权 / 补录 / assignment / submission / me。
+  "qtcloud-learn-class-shared|GET|/qtcloud-learn/classes/{id}/shared|/classes/{id}/shared|$LEARN_FC"
   "qtcloud-learn-class-admins|GET|/qtcloud-learn/classes/{id}/admins|/classes/{id}/admins|$LEARN_FC"
   "qtcloud-learn-class-admins-post|POST|/qtcloud-learn/classes/{id}/admins|/classes/{id}/admins|$LEARN_FC"
   "qtcloud-learn-admin-revoke|POST|/qtcloud-learn/admins/{id}/revoke|/admins/{id}/revoke|$LEARN_FC"
