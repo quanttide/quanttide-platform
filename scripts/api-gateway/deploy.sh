@@ -300,12 +300,12 @@ APIS=(
   "qtcloud-learn-artifact-get|GET|/qtcloud-learn/artifacts/{id}|/artifacts/{id}|$LEARN_FC"
   "qtcloud-learn-artifact-put|PUT|/qtcloud-learn/artifacts/{id}|/artifacts/{id}|$LEARN_FC"
   "qtcloud-learn-artifact-delete|DELETE|/qtcloud-learn/artifacts/{id}|/artifacts/{id}|$LEARN_FC"
-  # qtcloud-learn 班委角色与作业循环（v0.1.2）：membership / assignment / submission / me。
+  # qtcloud-learn 班级管理员授权与作业循环（v0.2.0-alpha.1）：授权 / 补录 / assignment / submission / me。
+  "qtcloud-learn-class-admins|GET|/qtcloud-learn/classes/{id}/admins|/classes/{id}/admins|$LEARN_FC"
+  "qtcloud-learn-class-admins-post|POST|/qtcloud-learn/classes/{id}/admins|/classes/{id}/admins|$LEARN_FC"
+  "qtcloud-learn-admin-revoke|POST|/qtcloud-learn/admins/{id}/revoke|/admins/{id}/revoke|$LEARN_FC"
+  "qtcloud-learn-me-admin-classes|GET|/qtcloud-learn/me/admin-classes|/me/admin-classes|$LEARN_FC"
   # FC 平台拦截 PATCH，写操作统一登记 POST 动作别名；路径参数由网关按 {var} 映射，Authorization 透传。
-  "qtcloud-learn-memberships-list|GET|/qtcloud-learn/classes/{id}/memberships|/classes/{id}/memberships|$LEARN_FC"
-  "qtcloud-learn-memberships-post|POST|/qtcloud-learn/classes/{id}/memberships|/classes/{id}/memberships|$LEARN_FC"
-  "qtcloud-learn-membership-update|POST|/qtcloud-learn/memberships/{id}/update|/memberships/{id}/update|$LEARN_FC"
-  "qtcloud-learn-me-memberships|GET|/qtcloud-learn/me/memberships|/me/memberships|$LEARN_FC"
   "qtcloud-learn-assignments-list|GET|/qtcloud-learn/classes/{id}/assignments|/classes/{id}/assignments|$LEARN_FC"
   "qtcloud-learn-assignments-post|POST|/qtcloud-learn/classes/{id}/assignments|/classes/{id}/assignments|$LEARN_FC"
   "qtcloud-learn-assignment-get|GET|/qtcloud-learn/assignments/{id}|/assignments/{id}|$LEARN_FC"
@@ -314,6 +314,7 @@ APIS=(
   "qtcloud-learn-exception-handle|POST|/qtcloud-learn/assignments/{id}/exceptions/{learnerId}/handle|/assignments/{id}/exceptions/{learnerId}/handle|$LEARN_FC"
   "qtcloud-learn-submissions-list|GET|/qtcloud-learn/assignments/{id}/submissions|/assignments/{id}/submissions|$LEARN_FC"
   "qtcloud-learn-submissions-post|POST|/qtcloud-learn/assignments/{id}/submissions|/assignments/{id}/submissions|$LEARN_FC"
+  "qtcloud-learn-admin-submissions-post|POST|/qtcloud-learn/admin/assignments/{id}/submissions|/admin/assignments/{id}/submissions|$LEARN_FC"
   "qtcloud-learn-submission-review|POST|/qtcloud-learn/submissions/{id}/review|/submissions/{id}/review|$LEARN_FC"
   "qtcloud-learn-me-submissions|GET|/qtcloud-learn/me/submissions|/me/submissions|$LEARN_FC"
   # qtclass：内容与身份（仓内自持内容 + /me 转发 qtcloud-auth）
@@ -701,6 +702,11 @@ done
 
 # 已下线 API 清理：从清单移除的旧路由按名幂等删除，避免网关残留
 STALE_APIS=(
+  # v0.2.0-alpha.1 下线上一代班级成员权限接口
+  "qtcloud-learn-memberships-list"
+  "qtcloud-learn-memberships-post"
+  "qtcloud-learn-membership-update"
+  "qtcloud-learn-me-memberships"
   # 已发布 API 不允许改路径（UnsupportModifyPath）：qtcloud-meta 数据面改按领域分片后，
   # 下面十个旧名（无域路径）在此回收；新路径用 qtcloud-meta-domain-* 新名重建
   "qtcloud-meta-golden-list-by-slug"
