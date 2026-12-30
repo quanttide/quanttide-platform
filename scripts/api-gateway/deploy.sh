@@ -283,10 +283,6 @@ APIS=(
   "qtcloud-learn-class|GET|/qtcloud-learn/classes/{id}|/classes/{id}|$LEARN_FC"
   "qtcloud-learn-class-put|PUT|/qtcloud-learn/classes/{id}|/classes/{id}|$LEARN_FC"
   "qtcloud-learn-class-delete|DELETE|/qtcloud-learn/classes/{id}|/classes/{id}|$LEARN_FC"
-  "qtcloud-learn-class-enroll|POST|/qtcloud-learn/classes/{id}/enrollments|/classes/{id}/enrollments|$LEARN_FC"
-  "qtcloud-learn-class-enrollments|GET|/qtcloud-learn/classes/{id}/enrollments|/classes/{id}/enrollments|$LEARN_FC"
-  "qtcloud-learn-enrollment-progress|GET|/qtcloud-learn/enrollments/{id}/progress|/enrollments/{id}/progress|$LEARN_FC"
-  "qtcloud-learn-enrollment-progress-post|POST|/qtcloud-learn/enrollments/{id}/progress|/enrollments/{id}/progress|$LEARN_FC"
   "qtcloud-learn-learners-list|GET|/qtcloud-learn/learners|/learners|$LEARN_FC"
   "qtcloud-learn-learners-post|POST|/qtcloud-learn/learners|/learners|$LEARN_FC"
   "qtcloud-learn-learner-get|GET|/qtcloud-learn/learners/{id}|/learners/{id}|$LEARN_FC"
@@ -315,7 +311,6 @@ APIS=(
   "qtcloud-learn-submissions-list|GET|/qtcloud-learn/assignments/{id}/submissions|/assignments/{id}/submissions|$LEARN_FC"
   "qtcloud-learn-submissions-post|POST|/qtcloud-learn/assignments/{id}/submissions|/assignments/{id}/submissions|$LEARN_FC"
   "qtcloud-learn-admin-submissions-post|POST|/qtcloud-learn/admin/assignments/{id}/submissions|/admin/assignments/{id}/submissions|$LEARN_FC"
-  "qtcloud-learn-submission-review|POST|/qtcloud-learn/submissions/{id}/review|/submissions/{id}/review|$LEARN_FC"
   "qtcloud-learn-me-submissions|GET|/qtcloud-learn/me/submissions|/me/submissions|$LEARN_FC"
   # qtclass：内容与身份（仓内自持内容 + /me 转发 qtcloud-auth）
   "qtclass-healthz|GET|/qtclass/healthz|/healthz|$QTCLASS_FC"
@@ -702,6 +697,10 @@ done
 
 # 已下线 API 清理：从清单移除的旧路由按名幂等删除，避免网关残留
 STALE_APIS=(
+  "qtcloud-learn-class-enroll"
+  "qtcloud-learn-enrollment-progress"
+  "qtcloud-learn-enrollment-progress-post"
+  "qtcloud-learn-submission-review"
   # v0.2.0-alpha.1 下线上一代班级成员权限接口
   "qtcloud-learn-memberships-list"
   "qtcloud-learn-memberships-post"
