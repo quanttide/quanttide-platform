@@ -1,5 +1,6 @@
 ## [Unreleased]
 
+- API 网关补齐 qtcloud-course 改名路由：`GET/PUT /qtcloud-course/courses/{courseId}/outline`（课程大纲，与 `/blueprint` 同存储）、`GET/POST /qtcloud-course/lessons/{lessonId}/sections` 与 `GET/PUT/DELETE /qtcloud-course/sections/{id}`（环节，与 `/scenes` 同存储），回源 qtcloud-course provider
 - API 网关补齐 qtcloud-code 提交闸门的云上自查结果路由：`/qtcloud-code/codebases/{codebase}/deliverables/{deliverable}/verification` 的 `GET`/`PUT`/`DELETE` 回源 qtcloud-code provider（provider 0.1.0-alpha.5）
 - API 网关补齐 qtcloud-code 系统级契约路由：`/qtcloud-code/contract` 的 `GET`/`PUT`/`DELETE` 回源 qtcloud-code provider `/contract`（代码库作用域契约路由已随 provider 0.1.0-alpha.3 改为系统级，网关同步）
 - 移出重复技能 `.agents/skills/devops-{review,commit,release}`（唯一正本在 qtcloud-github 仓，名 `qtcloud-github-{audit,commit,release}`）：AGENTS.md 索引与 `devops-code` 的分工指向同步改

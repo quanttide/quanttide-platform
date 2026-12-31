@@ -226,7 +226,7 @@ APIS=(
   "qtcloud-delib-resolutions|GET|/qtcloud-delib/resolutions|/resolutions|$DELIB_FC"
   "qtcloud-delib-resolutions-post|POST|/qtcloud-delib/resolutions|/resolutions|$DELIB_FC"
   "qtcloud-delib-resolution-delete|DELETE|/qtcloud-delib/resolutions/{name}|/resolutions/{name}|$DELIB_FC"
-  # qtcloud-course：课程树 Course → Lesson → Scene，Criterion 为子资源，方案组装挂课程下；学年字典 /levels 同构（39 条路由全挂）
+  # qtcloud-course：课程树 Course → Lesson → Scene，Criterion 为子资源，方案组装挂课程下；学年字典 /levels 同构（45 条路由全挂）
   "qtcloud-course-health|GET|/qtcloud-course/health|/healthz|$COURSE_FC"
   "qtcloud-course-courses|GET|/qtcloud-course/courses|/courses|$COURSE_FC"
   "qtcloud-course-courses-post|POST|/qtcloud-course/courses|/courses|$COURSE_FC"
@@ -255,6 +255,13 @@ APIS=(
   "qtcloud-course-scene-criteria-post|POST|/qtcloud-course/scenes/{sceneId}/criteria|/scenes/{sceneId}/criteria|$COURSE_FC"
   "qtcloud-course-course-blueprint|GET|/qtcloud-course/courses/{courseId}/blueprint|/courses/{courseId}/blueprint|$COURSE_FC"
   "qtcloud-course-course-blueprint-put|PUT|/qtcloud-course/courses/{courseId}/blueprint|/courses/{courseId}/blueprint|$COURSE_FC"
+  "qtcloud-course-course-outline|GET|/qtcloud-course/courses/{courseId}/outline|/courses/{courseId}/outline|$COURSE_FC"
+  "qtcloud-course-course-outline-put|PUT|/qtcloud-course/courses/{courseId}/outline|/courses/{courseId}/outline|$COURSE_FC"
+  "qtcloud-course-lesson-sections|GET|/qtcloud-course/lessons/{lessonId}/sections|/lessons/{lessonId}/sections|$COURSE_FC"
+  "qtcloud-course-lesson-sections-post|POST|/qtcloud-course/lessons/{lessonId}/sections|/lessons/{lessonId}/sections|$COURSE_FC"
+  "qtcloud-course-section|GET|/qtcloud-course/sections/{id}|/sections/{id}|$COURSE_FC"
+  "qtcloud-course-section-put|PUT|/qtcloud-course/sections/{id}|/sections/{id}|$COURSE_FC"
+  "qtcloud-course-section-delete|DELETE|/qtcloud-course/sections/{id}|/sections/{id}|$COURSE_FC"
   "qtcloud-course-course-examples|GET|/qtcloud-course/courses/{courseId}/examples|/courses/{courseId}/examples|$COURSE_FC"
   "qtcloud-course-course-example|GET|/qtcloud-course/courses/{courseId}/examples/{version}|/courses/{courseId}/examples/{version}|$COURSE_FC"
   "qtcloud-course-course-example-put|PUT|/qtcloud-course/courses/{courseId}/examples/{version}|/courses/{courseId}/examples/{version}|$COURSE_FC"
