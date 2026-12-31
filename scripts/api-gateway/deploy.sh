@@ -313,12 +313,13 @@ APIS=(
   "qtcloud-learn-submissions-post|POST|/qtcloud-learn/assignments/{id}/submissions|/assignments/{id}/submissions|$LEARN_FC"
   "qtcloud-learn-admin-submissions-post|POST|/qtcloud-learn/admin/assignments/{id}/submissions|/admin/assignments/{id}/submissions|$LEARN_FC"
   "qtcloud-learn-me-submissions|GET|/qtcloud-learn/me/submissions|/me/submissions|$LEARN_FC"
-  # qtclass：内容与身份（仓内自持内容 + /me 转发 qtcloud-auth）
+  # qtclass：内容与身份（仓内自持内容 + /me 转发 qtcloud-auth；provider v0.7.0 起内容拆五个只读接口）
   "qtclass-healthz|GET|/qtclass/healthz|/healthz|$QTCLASS_FC"
   "qtclass-courses|GET|/qtclass/courses|/courses|$QTCLASS_FC"
-  "qtclass-cohorts|GET|/qtclass/cohorts|/cohorts|$QTCLASS_FC"
-  "qtclass-tasks|GET|/qtclass/tasks|/tasks|$QTCLASS_FC"
-  "qtclass-content|GET|/qtclass/content|/content|$QTCLASS_FC"
+  "qtclass-classes|GET|/qtclass/classes|/classes|$QTCLASS_FC"
+  "qtclass-levels|GET|/qtclass/levels|/levels|$QTCLASS_FC"
+  "qtclass-examples|GET|/qtclass/examples|/examples|$QTCLASS_FC"
+  "qtclass-lessons|GET|/qtclass/lessons|/lessons|$QTCLASS_FC"
   # qtclass 学员作品（provider v0.6.1）：列表与两级档案公开只读，内容由档案里的绝对地址直取
   "qtclass-portfolios|GET|/qtclass/portfolios|/portfolios|$QTCLASS_FC"
   "qtclass-portfolio-get|GET|/qtclass/learners/{learnerSlug}/portfolios/{workSlug}|/learners/{learnerSlug}/portfolios/{workSlug}|$QTCLASS_FC"
@@ -329,8 +330,6 @@ APIS=(
   "qtclass-enrollments|GET|/qtclass/enrollments|/enrollments|$QTCLASS_FC"
   # 后台报名视图：管理员角色由 provider 拿身份云 userinfo 的 role 判定，网关只转发
   "qtclass-admin-enrollments|GET|/qtclass/admin/enrollments|/admin/enrollments|$QTCLASS_FC"
-  # 班级写回：管理员角色与三态迁移守卫在 provider，网关只透传 Authorization
-  "qtclass-admin-cohort-put|PUT|/qtclass/admin/cohorts/{id}|/admin/cohorts/{id}|$QTCLASS_FC"
   # 支付代理：钱包、订单、支付与运营发券（身份与管理员角色由 provider 校验，网关只转发 Authorization）
   "qtclass-wallet|GET|/qtclass/wallet|/wallet|$QTCLASS_FC"
   "qtclass-wallet-transactions|GET|/qtclass/wallet/transactions|/wallet/transactions|$QTCLASS_FC"
@@ -607,6 +606,12 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
     P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"limit","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"limit"}]'
     P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"limit","RequestParameterName":"limit"}]'
   fi
+  if [[ "$name" == "qtclass-admin-enrollments" ]]; then
+    # 后台报名名单按班过滤：classId 查询参数需透传（传统网关默认丢弃未定义参数）
+    P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"JWT Bearer"},{"ApiParameterName":"classId","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"classId"}]'
+    P_SVC='[{"ServiceParameterName":"Authorization","Location":"HEAD","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"Authorization"},{"ServiceParameterName":"classId","Location":"QUERY","Type":"String","ParameterCatalog":"REQUEST","ServiceParameterApiName":"classId"}]'
+    P_MAP='[{"ServiceParameterName":"Authorization","RequestParameterName":"Authorization"},{"ServiceParameterName":"classId","RequestParameterName":"classId"}]'
+  fi
   if [[ "$name" == "qtcloud-meta-domain-golden-list" ]]; then
     # 元云黄金记录列表：limit 查询参数需透传（传统网关默认丢弃未定义参数）
     P_REQ='[{"ApiParameterName":"Authorization","Location":"HEAD","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"JWT Bearer"},{"ApiParameterName":"limit","Location":"QUERY","ParameterType":"String","Required":"OPTIONAL","DefaultValue":"","ApiParameterDesc":"limit"}]'
@@ -651,6 +656,10 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
     # 招聘的报名者自查靠 query 里的 token：DIFF 只比 method/path/地址，不比参数，改了参数也不会触发更新，这里强制刷新
     if [[ "$reqpath" == /qtrecurit/* ]]; then
       DIFF="${DIFF:+$DIFF; }token 查询参数透传（强制刷新）"
+    fi
+    # qtclass 后台报名名单的 classId 过滤参数透传：DIFF 不比参数，这里强制刷新
+    if [[ "$name" == "qtclass-admin-enrollments" ]]; then
+      DIFF="${DIFF:+$DIFF; }classId 查询参数透传（强制刷新）"
     fi
     # 元云黄金记录列表的 limit 透传：DIFF 只比 method/path/地址，不比参数，这里强制刷新
     if [[ "$name" == "qtcloud-meta-domain-golden-list" ]]; then
@@ -698,6 +707,11 @@ done
 
 # 已下线 API 清理：从清单移除的旧路由按名幂等删除，避免网关残留
 STALE_APIS=(
+  # qtclass provider v0.7.0：旧聚合/旧班级口令路由下线（改路径的旧名按新名重建）
+  "qtclass-cohorts"
+  "qtclass-content"
+  "qtclass-tasks"
+  "qtclass-admin-cohort-put"
   "qtcloud-learn-class-enroll"
   "qtcloud-learn-enrollment-progress"
   "qtcloud-learn-enrollment-progress-post"
