@@ -298,6 +298,8 @@ APIS=(
   "qtcloud-learn-learner-delete|DELETE|/qtcloud-learn/learners/{id}|/learners/{id}|$LEARN_FC"
   "qtcloud-learn-enrollments|GET|/qtcloud-learn/enrollments|/enrollments|$LEARN_FC"
   "qtcloud-learn-admin-enrollments|POST|/qtcloud-learn/admin/enrollments|/admin/enrollments|$LEARN_FC"
+  # v0.2.0-beta.4 本人报名（登录即报名入班）。
+  "qtcloud-learn-class-enrollments-post|POST|/qtcloud-learn/classes/{id}/enrollments|/classes/{id}/enrollments|$LEARN_FC"
   "qtcloud-learn-artifacts|GET|/qtcloud-learn/artifacts|/artifacts|$LEARN_FC"
   "qtcloud-learn-artifacts-post|POST|/qtcloud-learn/artifacts|/artifacts|$LEARN_FC"
   "qtcloud-learn-artifact-get|GET|/qtcloud-learn/artifacts/{id}|/artifacts/{id}|$LEARN_FC"
