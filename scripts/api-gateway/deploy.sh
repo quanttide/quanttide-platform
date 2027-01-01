@@ -336,6 +336,10 @@ APIS=(
   "qtcloud-learn-learner-entitlements-history|GET|/qtcloud-learn/learners/{learnerSlug}/entitlements/history|/learners/{learnerSlug}/entitlements/history|$LEARN_FC"
   "qtcloud-learn-entitlements|GET|/qtcloud-learn/entitlements|/entitlements|$LEARN_FC"
   "qtcloud-learn-entitlement-revoke|POST|/qtcloud-learn/entitlements/{id}/revoke|/entitlements/{id}/revoke|$LEARN_FC"
+  # qtcloud-learn 班级进度与结业：读写由 provider 校身份云，网关只透传 Authorization
+  "qtcloud-learn-class-progress|GET|/qtcloud-learn/classes/{id}/progress|/classes/{id}/progress|$LEARN_FC"
+  "qtcloud-learn-class-graduations-get|GET|/qtcloud-learn/classes/{id}/graduations|/classes/{id}/graduations|$LEARN_FC"
+  "qtcloud-learn-class-graduations-post|POST|/qtcloud-learn/classes/{id}/graduations|/classes/{id}/graduations|$LEARN_FC"
   # qtclass：内容与身份（仓内自持内容 + /me 转发 qtcloud-auth；provider v0.7.0 起内容拆五个只读接口）
   "qtclass-healthz|GET|/qtclass/healthz|/healthz|$QTCLASS_FC"
   "qtclass-courses|GET|/qtclass/courses|/courses|$QTCLASS_FC"
