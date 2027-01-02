@@ -655,6 +655,12 @@ APIS_RC=(
   "qtclass-pay-query|GET|/qtclass/pay/query/{id}|/pay/query/{id}|$QTCLASS_RC_FC"
   "qtclass-admin-wallet-coupons|POST|/qtclass/admin/wallet/coupons|/admin/wallet/coupons|$QTCLASS_RC_FC"
   "qtclass-admin-wallet-vouchers|POST|/qtclass/admin/wallet/vouchers|/admin/wallet/vouchers|$QTCLASS_RC_FC"
+  # 课程云（无 staging，预发布只读正式课程云）
+  "qtcloud-course-courses|GET|/qtcloud-course/courses|/courses|$COURSE_FC"
+  "qtcloud-course-lessons|GET|/qtcloud-course/lessons|/lessons|$COURSE_FC"
+  "qtcloud-course-lesson-scenes|GET|/qtcloud-course/lessons/{lessonId}/scenes|/lessons/{lessonId}/scenes|$COURSE_FC"
+  "qtcloud-course-lesson-criteria|GET|/qtcloud-course/lessons/{lessonId}/criteria|/lessons/{lessonId}/criteria|$COURSE_FC"
+  "qtcloud-course-levels|GET|/qtcloud-course/levels|/levels|$COURSE_FC"
 )
 if [ "${GATEWAY_STAGE}" = "rc" ]; then
   ROUTE_ENTRIES=("${APIS_RC[@]}")
