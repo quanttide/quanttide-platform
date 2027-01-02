@@ -15,8 +15,13 @@
 # 后续可迁移至 Terraform（manifests/terraform/api-gateway.tf 为迁移目标）。
 set -euo pipefail
 
-GROUP_NAME=qtcloud
-DOMAIN=api.quanttide.com
+# 环境变量：默认 prod 值；预发布用 GROUP_NAME=qtcloud-rc DOMAIN=api.quanttidetech.com API_PREFIX=rc- GATEWAY_STAGE=rc
+GROUP_NAME="${GROUP_NAME:-qtcloud}"
+DOMAIN="${DOMAIN:-api.quanttide.com}"
+API_PREFIX="${API_PREFIX:-}"
+GATEWAY_STAGE="${GATEWAY_STAGE:-prod}"
+DNS_ZONE="${DNS_ZONE:-${DOMAIN#*.}}"
+DNS_RR="${DNS_RR:-${DOMAIN%%.*}}"
 REGION=cn-hangzhou
 PYTHON="${PYTHON:-python}"
 
@@ -34,6 +39,9 @@ CREATE_FC="https://qtcloudate-prod-lsqdrnspqh.cn-hangzhou.fcapp.run"
 QTCLASS_FC="http://qtclass-prod-gfsxhjdbjt.cn-hangzhou.fcapp.run"
 QTDATA_FC="http://qtdata-prod-qrjvmoikjm.cn-hangzhou.fcapp.run"
 LEARN_FC="https://qtcloudarn-prod-eqphqlhpoh.cn-hangzhou.fcapp.run"
+# 预发布（rc）FC 地址
+AUTH_RC_FC="https://qtcloud-staging-dxherfecfa.cn-hangzhou.fcapp.run"
+LEARN_RC_FC="https://qtcloud-staging-yzerpsnobh.cn-hangzhou.fcapp.run"
 QTRECURIT_FC="https://qtrecurit-prod-caclwiwhtv.cn-hangzhou.fcapp.run"
 QTSTORE_FC="https://qtstore-prod-htsxhjntjh.cn-hangzhou.fcapp.run"
 QTCLOUD_FC="https://qtcloud-prod-assxhjdbjh.cn-hangzhou.fcapp.run"
@@ -530,6 +538,92 @@ APIS=(
   "qtcloud-support-blueprint-gap-reopen-post|POST|/qtcloud-support/blueprint/gaps/{id}/reopen|/blueprint/gaps/{id}/reopen|$QTCLOUD_SUPPORT_FC"
 )
 
+# 预发布路由清单（GATEWAY_STAGE=rc）：身份云 + 学习云，指向 staging FC
+APIS_RC=(
+  "qtcloud-auth-token|POST|/qtcloud-auth/oauth/token|/oauth/token|$AUTH_RC_FC"
+  "qtcloud-auth-sms|POST|/qtcloud-auth/oauth/sms/send|/oauth/sms/send|$AUTH_RC_FC"
+  "qtcloud-auth-email-send|POST|/qtcloud-auth/oauth/email/send|/oauth/email/send|$AUTH_RC_FC"
+  "qtcloud-auth-email-verify|POST|/qtcloud-auth/oauth/email/verify|/oauth/email/verify|$AUTH_RC_FC"
+  "qtcloud-auth-email-change|POST|/qtcloud-auth/oauth/email/change|/oauth/email/change|$AUTH_RC_FC"
+  "qtcloud-auth-email-change-verify|POST|/qtcloud-auth/oauth/email/change/verify|/oauth/email/change/verify|$AUTH_RC_FC"
+  "qtcloud-auth-phone-bind|POST|/qtcloud-auth/oauth/phone/bind|/oauth/phone/bind|$AUTH_RC_FC"
+  "qtcloud-auth-register|POST|/qtcloud-auth/oauth/register|/oauth/register|$AUTH_RC_FC"
+  "qtcloud-auth-userinfo|GET|/qtcloud-auth/userinfo|/userinfo|$AUTH_RC_FC"
+  "qtcloud-auth-userinfo-update|POST|/qtcloud-auth/userinfo|/userinfo|$AUTH_RC_FC"
+  "qtcloud-auth-tokens-create|POST|/qtcloud-auth/tokens|/tokens|$AUTH_RC_FC"
+  "qtcloud-auth-tokens|GET|/qtcloud-auth/tokens|/tokens|$AUTH_RC_FC"
+  "qtcloud-auth-token-revoke|DELETE|/qtcloud-auth/tokens/{id}|/tokens/{id}|$AUTH_RC_FC"
+  "qtcloud-auth-password-change|POST|/qtcloud-auth/oauth/password/change|/oauth/password/change|$AUTH_RC_FC"
+  "qtcloud-auth-admin-users|GET|/qtcloud-auth/admin/users|/admin/users|$AUTH_RC_FC"
+  "qtcloud-auth-oidc-discovery|GET|/qtcloud-auth/.well-known/openid-configuration|/.well-known/openid-configuration|$AUTH_RC_FC"
+  "qtcloud-auth-jwks|GET|/qtcloud-auth/jwks|/jwks|$AUTH_RC_FC"
+  "qtcloud-auth-authorize|GET|/qtcloud-auth/oauth/authorize|/oauth/authorize|$AUTH_RC_FC"
+  "qtcloud-auth-authorize-post|POST|/qtcloud-auth/oauth/authorize|/oauth/authorize|$AUTH_RC_FC"
+  "qtcloud-auth-clients|GET|/qtcloud-auth/admin/clients|/admin/clients|$AUTH_RC_FC"
+  "qtcloud-auth-clients-create|POST|/qtcloud-auth/admin/clients|/admin/clients|$AUTH_RC_FC"
+  "qtcloud-auth-client-delete|DELETE|/qtcloud-auth/admin/clients/{id}|/admin/clients/{id}|$AUTH_RC_FC"
+  "qtcloud-auth-client-patch|PATCH|/qtcloud-auth/admin/clients/{id}|/admin/clients/{id}|$AUTH_RC_FC"
+  "qtcloud-auth-client-rotate-secret|POST|/qtcloud-auth/admin/clients/{id}/rotate-secret|/admin/clients/{id}/rotate-secret|$AUTH_RC_FC"
+  "qtcloud-auth-device-authorization|POST|/qtcloud-auth/oauth/device_authorization|/oauth/device_authorization|$AUTH_RC_FC"
+  "qtcloud-auth-device-approve|POST|/qtcloud-auth/oauth/device/approve|/oauth/device/approve|$AUTH_RC_FC"
+  "qtcloud-learn-healthz|GET|/qtcloud-learn/healthz|/healthz|$LEARN_RC_FC"
+  "qtcloud-learn-classes|GET|/qtcloud-learn/classes|/classes|$LEARN_RC_FC"
+  "qtcloud-learn-classes-post|POST|/qtcloud-learn/classes|/classes|$LEARN_RC_FC"
+  "qtcloud-learn-class|GET|/qtcloud-learn/classes/{id}|/classes/{id}|$LEARN_RC_FC"
+  "qtcloud-learn-class-put|PUT|/qtcloud-learn/classes/{id}|/classes/{id}|$LEARN_RC_FC"
+  "qtcloud-learn-class-delete|DELETE|/qtcloud-learn/classes/{id}|/classes/{id}|$LEARN_RC_FC"
+  "qtcloud-learn-learners-list|GET|/qtcloud-learn/learners|/learners|$LEARN_RC_FC"
+  "qtcloud-learn-learners-post|POST|/qtcloud-learn/learners|/learners|$LEARN_RC_FC"
+  "qtcloud-learn-learner-get|GET|/qtcloud-learn/learners/{id}|/learners/{id}|$LEARN_RC_FC"
+  "qtcloud-learn-portfolio-get|GET|/qtcloud-learn/learners/{learnerSlug}/portfolios/{workSlug}|/learners/{learnerSlug}/portfolios/{workSlug}|$LEARN_RC_FC"
+  "qtcloud-learn-learner-put|PUT|/qtcloud-learn/learners/{id}|/learners/{id}|$LEARN_RC_FC"
+  "qtcloud-learn-learner-delete|DELETE|/qtcloud-learn/learners/{id}|/learners/{id}|$LEARN_RC_FC"
+  "qtcloud-learn-enrollments|GET|/qtcloud-learn/enrollments|/enrollments|$LEARN_RC_FC"
+  "qtcloud-learn-admin-enrollments|POST|/qtcloud-learn/admin/enrollments|/admin/enrollments|$LEARN_RC_FC"
+  "qtcloud-learn-class-enrollments-post|POST|/qtcloud-learn/classes/{id}/enrollments|/classes/{id}/enrollments|$LEARN_RC_FC"
+  "qtcloud-learn-artifacts|GET|/qtcloud-learn/artifacts|/artifacts|$LEARN_RC_FC"
+  "qtcloud-learn-artifacts-post|POST|/qtcloud-learn/artifacts|/artifacts|$LEARN_RC_FC"
+  "qtcloud-learn-artifact-get|GET|/qtcloud-learn/artifacts/{id}|/artifacts/{id}|$LEARN_RC_FC"
+  "qtcloud-learn-artifact-put|PUT|/qtcloud-learn/artifacts/{id}|/artifacts/{id}|$LEARN_RC_FC"
+  "qtcloud-learn-artifact-delete|DELETE|/qtcloud-learn/artifacts/{id}|/artifacts/{id}|$LEARN_RC_FC"
+  "qtcloud-learn-class-shared|GET|/qtcloud-learn/classes/{id}/shared|/classes/{id}/shared|$LEARN_RC_FC"
+  "qtcloud-learn-class-admins|GET|/qtcloud-learn/classes/{id}/admins|/classes/{id}/admins|$LEARN_RC_FC"
+  "qtcloud-learn-class-admins-post|POST|/qtcloud-learn/classes/{id}/admins|/classes/{id}/admins|$LEARN_RC_FC"
+  "qtcloud-learn-admin-revoke|POST|/qtcloud-learn/admins/{id}/revoke|/admins/{id}/revoke|$LEARN_RC_FC"
+  "qtcloud-learn-me-admin-classes|GET|/qtcloud-learn/me/admin-classes|/me/admin-classes|$LEARN_RC_FC"
+  "qtcloud-learn-assignments-list|GET|/qtcloud-learn/classes/{id}/assignments|/classes/{id}/assignments|$LEARN_RC_FC"
+  "qtcloud-learn-assignments-post|POST|/qtcloud-learn/classes/{id}/assignments|/classes/{id}/assignments|$LEARN_RC_FC"
+  "qtcloud-learn-assignment-get|GET|/qtcloud-learn/assignments/{id}|/assignments/{id}|$LEARN_RC_FC"
+  "qtcloud-learn-assignment-reconcile|GET|/qtcloud-learn/assignments/{id}/reconcile|/assignments/{id}/reconcile|$LEARN_RC_FC"
+  "qtcloud-learn-exceptions-list|GET|/qtcloud-learn/assignments/{id}/exceptions|/assignments/{id}/exceptions|$LEARN_RC_FC"
+  "qtcloud-learn-exception-handle|POST|/qtcloud-learn/assignments/{id}/exceptions/{learnerId}/handle|/assignments/{id}/exceptions/{learnerId}/handle|$LEARN_RC_FC"
+  "qtcloud-learn-submissions-list|GET|/qtcloud-learn/assignments/{id}/submissions|/assignments/{id}/submissions|$LEARN_RC_FC"
+  "qtcloud-learn-submissions-post|POST|/qtcloud-learn/assignments/{id}/submissions|/assignments/{id}/submissions|$LEARN_RC_FC"
+  "qtcloud-learn-admin-submissions-post|POST|/qtcloud-learn/admin/assignments/{id}/submissions|/admin/assignments/{id}/submissions|$LEARN_RC_FC"
+  "qtcloud-learn-me-submissions|GET|/qtcloud-learn/me/submissions|/me/submissions|$LEARN_RC_FC"
+  "qtcloud-learn-exams-get|GET|/qtcloud-learn/exams|/exams|$LEARN_RC_FC"
+  "qtcloud-learn-exams-post|POST|/qtcloud-learn/exams|/exams|$LEARN_RC_FC"
+  "qtcloud-learn-exam-get|GET|/qtcloud-learn/exams/{id}|/exams/{id}|$LEARN_RC_FC"
+  "qtcloud-learn-exam-put|PUT|/qtcloud-learn/exams/{id}|/exams/{id}|$LEARN_RC_FC"
+  "qtcloud-learn-exam-patch|PATCH|/qtcloud-learn/exams/{id}|/exams/{id}|$LEARN_RC_FC"
+  "qtcloud-learn-exam-submissions-get|GET|/qtcloud-learn/exams/{id}/submissions|/exams/{id}/submissions|$LEARN_RC_FC"
+  "qtcloud-learn-exam-submissions-post|POST|/qtcloud-learn/exams/{id}/submissions|/exams/{id}/submissions|$LEARN_RC_FC"
+  "qtcloud-learn-exam-grades-get|GET|/qtcloud-learn/exams/{id}/grades|/exams/{id}/grades|$LEARN_RC_FC"
+  "qtcloud-learn-exam-grades-post|POST|/qtcloud-learn/exams/{id}/grades|/exams/{id}/grades|$LEARN_RC_FC"
+  "qtcloud-learn-learner-entitlements|GET|/qtcloud-learn/learners/{learnerSlug}/entitlements|/learners/{learnerSlug}/entitlements|$LEARN_RC_FC"
+  "qtcloud-learn-learner-entitlements-history|GET|/qtcloud-learn/learners/{learnerSlug}/entitlements/history|/learners/{learnerSlug}/entitlements/history|$LEARN_RC_FC"
+  "qtcloud-learn-entitlements|GET|/qtcloud-learn/entitlements|/entitlements|$LEARN_RC_FC"
+  "qtcloud-learn-entitlement-revoke|POST|/qtcloud-learn/entitlements/{id}/revoke|/entitlements/{id}/revoke|$LEARN_RC_FC"
+  "qtcloud-learn-class-progress|GET|/qtcloud-learn/classes/{id}/progress|/classes/{id}/progress|$LEARN_RC_FC"
+  "qtcloud-learn-class-graduations-get|GET|/qtcloud-learn/classes/{id}/graduations|/classes/{id}/graduations|$LEARN_RC_FC"
+  "qtcloud-learn-class-graduations-post|POST|/qtcloud-learn/classes/{id}/graduations|/classes/{id}/graduations|$LEARN_RC_FC"
+)
+if [ "${GATEWAY_STAGE}" = "rc" ]; then
+  ROUTE_ENTRIES=("${APIS_RC[@]}")
+else
+  ROUTE_ENTRIES=("${APIS[@]}")
+fi
+
 # 线上定义与清单的逐字段比对（只读）：输出灰度描述，空字符串表示一致。
 # 注意用 -c 传代码而不是 heredoc——heredoc 会抢走管道的 stdin。
 read -r -d '' DIFF_PY <<'PY_DIFF' || true
@@ -563,14 +657,15 @@ if d.get("ResultType") != result:
 print("; ".join(diff))
 PY_DIFF
 
-for entry in "${APIS[@]}"; do
+for entry in "${ROUTE_ENTRIES[@]}"; do
   IFS='|' read -r name method reqpath svcpath fc <<< "$entry"
-  API_ID=$(aliyun_retry aliyun cloudapi DescribeApis --GroupId "$GROUP_ID" --ApiName "$name" --PageNumber 1 --PageSize 100 |
+  API_NAME="${API_PREFIX}${name}"
+  API_ID=$(aliyun_retry aliyun cloudapi DescribeApis --GroupId "$GROUP_ID" --ApiName "$API_NAME" --PageNumber 1 --PageSize 100 |
     "$PYTHON" -c "
 import json,sys
 d=json.load(sys.stdin)
 for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
-    if a['ApiName']=='$name': print(a['ApiId'])
+    if a['ApiName']=='$API_NAME': print(a['ApiId'])
 " || true)
   REQ="{\"RequestProtocol\":\"HTTPS\",\"RequestHttpMethod\":\"$method\",\"RequestPath\":\"$reqpath\",\"BodyFormat\":\"STREAM\"}"
   # ServiceTimeout 单位为毫秒：FC 冷启动和 provider 外部 CLI 调用需要完整的 60s 窗口。
@@ -697,7 +792,7 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
       DIFF="${DIFF:+$DIFF; }assignment_id 查询参数透传（强制刷新）"
     fi
     if [ -z "$DIFF" ]; then
-      echo "api unchanged: $name"
+      echo "api unchanged: $API_NAME"
       NEED_DEPLOY=0
     elif [ -n "${DRY_RUN:-}" ]; then
       echo "api drift: $name — $DIFF"
@@ -706,12 +801,12 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
       echo "api drift: $name — $DIFF"
       # 子命令与参数名都要驼峰：kebab 版 modify-api 在这套 CLI 上直接报错
       aliyun_retry aliyun cloudapi ModifyApi \
-        --GroupId "$GROUP_ID" --ApiId "$API_ID" --ApiName "$name" --Description "$name" \
+        --GroupId "$GROUP_ID" --ApiId "$API_ID" --ApiName "$API_NAME" --Description "$API_NAME" \
         --RequestConfig "$REQ" --ServiceConfig "$SVC" \
         --RequestParameters "$P_REQ" --ServiceParameters "$P_SVC" --ServiceParametersMap "$P_MAP" \
         "${EXTRA_ARGS[@]}" \
         --Visibility PUBLIC --AuthType ANONYMOUS --ResultType "$RESULT_TYPE" --ResultSample '{}' > /dev/null
-      echo "updated api: $name ($API_ID)"
+      echo "updated api: $API_NAME ($API_ID)"
     fi
   else
     if [ -n "${DRY_RUN:-}" ]; then
@@ -719,13 +814,13 @@ for a in d.get('ApiSummarys',{}).get('ApiSummary',[]):
       continue
     fi
     API_ID=$(aliyun_retry aliyun cloudapi CreateApi \
-      --GroupId "$GROUP_ID" --ApiName "$name" --Description "$name" \
+      --GroupId "$GROUP_ID" --ApiName "$API_NAME" --Description "$API_NAME" \
       --RequestConfig "$REQ" --ServiceConfig "$SVC" \
       --RequestParameters "$P_REQ" --ServiceParameters "$P_SVC" --ServiceParametersMap "$P_MAP" \
       "${EXTRA_ARGS[@]}" \
       --Visibility PUBLIC --AuthType ANONYMOUS --ResultType "$RESULT_TYPE" --ResultSample '{}' |
       "$PYTHON" -c "import json,sys; print(json.load(sys.stdin)['ApiId'])")
-    echo "created api: $name ($API_ID)"
+    echo "created api: $API_NAME ($API_ID)"
   fi
   if [ "${NEED_DEPLOY:-1}" = "1" ]; then
     aliyun_retry aliyun cloudapi DeployApi --GroupId "$GROUP_ID" --ApiId "$API_ID" --StageName RELEASE --Description "deploy.sh" > /dev/null 2>&1 || true
@@ -829,27 +924,27 @@ done
 
 # ── 3. DNS 记录（幂等） ──
 DNS_STATE=$(aliyun_retry aliyun alidns DescribeDomainRecords \
-  --DomainName quanttide.com --RRKeyWord api --TypeKeyWord CNAME \
+  --DomainName "$DNS_ZONE" --RRKeyWord "$DNS_RR" --TypeKeyWord CNAME \
   --PageNumber 1 --PageSize 100)
 DNS_EXISTS=$(printf '%s' "$DNS_STATE" | "$PYTHON" -c "
 import json,sys
 d=json.load(sys.stdin)
 for record in d.get('DomainRecords',{}).get('Record',[]):
-    if record.get('RR') == 'api' and record.get('Type') == 'CNAME':
+    if record.get('RR') == '$DNS_RR' and record.get('Type') == 'CNAME':
         print(record.get('Value',''))
         break
 ")
 if [ -n "$DNS_EXISTS" ]; then
-  echo "dns record exists: api CNAME -> $DNS_EXISTS"
+  echo "dns record exists: $DNS_RR CNAME -> $DNS_EXISTS"
 else
   aliyun_retry aliyun alidns AddDomainRecord \
-    --DomainName quanttide.com --RR api --Type CNAME --Value "${SUB_DOMAIN}." > /dev/null
-  echo "dns record added: api CNAME -> ${SUB_DOMAIN}."
+    --DomainName "$DNS_ZONE" --RR "$DNS_RR" --Type CNAME --Value "${SUB_DOMAIN}." > /dev/null
+  echo "dns record added: $DNS_RR CNAME -> ${SUB_DOMAIN}."
 fi
 
 # ── 4. 域名绑定（需 DNS 生效；幂等：已绑定则跳过） ──
 DOMAIN_STATE=$(aliyun_retry aliyun cloudapi DescribeDomain --GroupId "$GROUP_ID" --DomainName "$DOMAIN" 2>&1 || true)
-if echo "$DOMAIN_STATE" | grep -q "DomainName"; then
+if echo "$DOMAIN_STATE" | grep -q '"DomainName"'; then
   echo "domain bound: $DOMAIN"
 elif echo "$DOMAIN_STATE" | grep -q "NoPermission"; then
   echo "domain check skipped: current Aliyun identity cannot inspect $DOMAIN"
