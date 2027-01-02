@@ -210,7 +210,7 @@ cmd_status() {
     local port="${rest%%:*}"
     local prefix="${rest#*:}"
     local state="stopped"
-    if pid_alive "$svc"; then state="pid $(cat "$PID_DIR/$svc.pid")"; fi
+    if pid_alive "$svc"; then state="$(cat "$PID_DIR/$svc.pid")"; fi
     local h="fail"
     if health_url "http://localhost:$GATEWAY_PORT/$prefix/healthz"; then h="200"; fi
     printf '%-10s port=%-5s pid=%-20s via-gateway-healthz=%s\n' "$svc" "$port" "$state" "$h"
