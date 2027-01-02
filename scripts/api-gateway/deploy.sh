@@ -42,6 +42,7 @@ LEARN_FC="https://qtcloudarn-prod-eqphqlhpoh.cn-hangzhou.fcapp.run"
 # 预发布（rc）FC 地址
 AUTH_RC_FC="https://qtcloud-staging-dxherfecfa.cn-hangzhou.fcapp.run"
 LEARN_RC_FC="https://qtcloud-staging-yzerpsnobh.cn-hangzhou.fcapp.run"
+QTCLASS_RC_FC="https://qtclass-staging-vdkiztaadt.cn-hangzhou.fcapp.run"
 QTRECURIT_FC="https://qtrecurit-prod-caclwiwhtv.cn-hangzhou.fcapp.run"
 QTSTORE_FC="https://qtstore-prod-htsxhjntjh.cn-hangzhou.fcapp.run"
 QTCLOUD_FC="https://qtcloud-prod-assxhjdbjh.cn-hangzhou.fcapp.run"
@@ -552,7 +553,7 @@ APIS=(
   "qtcloud-support-blueprint-gap-reopen-post|POST|/qtcloud-support/blueprint/gaps/{id}/reopen|/blueprint/gaps/{id}/reopen|$QTCLOUD_SUPPORT_FC"
 )
 
-# 预发布路由清单（GATEWAY_STAGE=rc）：身份云 + 学习云，指向 staging FC
+# 预发布路由清单（GATEWAY_STAGE=rc）：身份云 + 学习云 + qtclass，指向 staging FC
 APIS_RC=(
   "qtcloud-auth-token|POST|/qtcloud-auth/oauth/token|/oauth/token|$AUTH_RC_FC"
   "qtcloud-auth-sms|POST|/qtcloud-auth/oauth/sms/send|/oauth/sms/send|$AUTH_RC_FC"
@@ -631,6 +632,29 @@ APIS_RC=(
   "qtcloud-learn-class-progress|GET|/qtcloud-learn/classes/{id}/progress|/classes/{id}/progress|$LEARN_RC_FC"
   "qtcloud-learn-class-graduations-get|GET|/qtcloud-learn/classes/{id}/graduations|/classes/{id}/graduations|$LEARN_RC_FC"
   "qtcloud-learn-class-graduations-post|POST|/qtcloud-learn/classes/{id}/graduations|/classes/{id}/graduations|$LEARN_RC_FC"
+  # qtclass：与 prod 同路由名与路径，目标指向 staging FC
+  "qtclass-healthz|GET|/qtclass/healthz|/healthz|$QTCLASS_RC_FC"
+  "qtclass-courses|GET|/qtclass/courses|/courses|$QTCLASS_RC_FC"
+  "qtclass-classes|GET|/qtclass/classes|/classes|$QTCLASS_RC_FC"
+  "qtclass-levels|GET|/qtclass/levels|/levels|$QTCLASS_RC_FC"
+  "qtclass-examples|GET|/qtclass/examples|/examples|$QTCLASS_RC_FC"
+  "qtclass-lessons|GET|/qtclass/lessons|/lessons|$QTCLASS_RC_FC"
+  "qtclass-portfolios|GET|/qtclass/portfolios|/portfolios|$QTCLASS_RC_FC"
+  "qtclass-portfolio-get|GET|/qtclass/learners/{learnerSlug}/portfolios/{workSlug}|/learners/{learnerSlug}/portfolios/{workSlug}|$QTCLASS_RC_FC"
+  "qtclass-me|GET|/qtclass/me|/me|$QTCLASS_RC_FC"
+  "qtclass-enroll|POST|/qtclass/enroll|/enroll|$QTCLASS_RC_FC"
+  "qtclass-enrollments|GET|/qtclass/enrollments|/enrollments|$QTCLASS_RC_FC"
+  "qtclass-admin-enrollments|GET|/qtclass/admin/enrollments|/admin/enrollments|$QTCLASS_RC_FC"
+  "qtclass-wallet|GET|/qtclass/wallet|/wallet|$QTCLASS_RC_FC"
+  "qtclass-wallet-transactions|GET|/qtclass/wallet/transactions|/wallet/transactions|$QTCLASS_RC_FC"
+  "qtclass-wallet-coupons|GET|/qtclass/wallet/coupons|/wallet/coupons|$QTCLASS_RC_FC"
+  "qtclass-wallet-vouchers|GET|/qtclass/wallet/vouchers|/wallet/vouchers|$QTCLASS_RC_FC"
+  "qtclass-orders|POST|/qtclass/orders|/orders|$QTCLASS_RC_FC"
+  "qtclass-order-get|GET|/qtclass/orders/{id}|/orders/{id}|$QTCLASS_RC_FC"
+  "qtclass-pay|POST|/qtclass/pay|/pay|$QTCLASS_RC_FC"
+  "qtclass-pay-query|GET|/qtclass/pay/query/{id}|/pay/query/{id}|$QTCLASS_RC_FC"
+  "qtclass-admin-wallet-coupons|POST|/qtclass/admin/wallet/coupons|/admin/wallet/coupons|$QTCLASS_RC_FC"
+  "qtclass-admin-wallet-vouchers|POST|/qtclass/admin/wallet/vouchers|/admin/wallet/vouchers|$QTCLASS_RC_FC"
 )
 if [ "${GATEWAY_STAGE}" = "rc" ]; then
   ROUTE_ENTRIES=("${APIS_RC[@]}")
