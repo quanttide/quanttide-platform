@@ -21,3 +21,9 @@ __pycache__/
 *.tfstate
 *.tfstate.backup
 terraform.tfvars
+
+# local-stack 运行期产物（实际落在 $HOME/.quanttide/local-stack，不随仓入库）
+scripts/local-stack/node_modules/
+scripts/local-stack/*.db
+scripts/local-stack/*.b64
+scripts/local-stack/seed.json
