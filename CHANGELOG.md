@@ -1,5 +1,6 @@
 ## [Unreleased]
 
+- API 网关补齐 qtcloud-course 改名路由（provider 0.3.1-alpha.4 ~ alpha.6，14 条）：`GET/PUT/DELETE /qtcloud-course/rubrics/{id}`、`GET /qtcloud-course/rubrics`、`GET/POST /qtcloud-course/lessons/{lessonId}/rubrics`、`GET/POST /qtcloud-course/sections/{sectionId}/rubrics`（评分细则，与 `/criteria` 同存储）；`GET /qtcloud-course/courses/{courseId}/cases`、`GET/PUT /qtcloud-course/courses/{courseId}/cases/{version}`（案例，与 `/examples` 同存储）；`GET/POST /qtcloud-course/courses/{courseId}/lesson-plans`（教案，与 `/plans` 同存储）；`GET /qtcloud-course/courses/{courseId}/lesson-plans/preview/{case}/{lessonId}`（备课预览，与 `/prompt` 同存储）
 - API 网关补齐 qtcloud-course 改名路由：`GET/PUT /qtcloud-course/courses/{courseId}/outline`（课程大纲，与 `/blueprint` 同存储）、`GET/POST /qtcloud-course/lessons/{lessonId}/sections` 与 `GET/PUT/DELETE /qtcloud-course/sections/{id}`（环节，与 `/scenes` 同存储），回源 qtcloud-course provider
 - API 网关补齐 qtcloud-code 提交闸门的云上自查结果路由：`/qtcloud-code/codebases/{codebase}/deliverables/{deliverable}/verification` 的 `GET`/`PUT`/`DELETE` 回源 qtcloud-code provider（provider 0.1.0-alpha.5）
 - API 网关补齐 qtcloud-code 系统级契约路由：`/qtcloud-code/contract` 的 `GET`/`PUT`/`DELETE` 回源 qtcloud-code provider `/contract`（代码库作用域契约路由已随 provider 0.1.0-alpha.3 改为系统级，网关同步）
